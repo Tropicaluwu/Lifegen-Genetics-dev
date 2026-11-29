@@ -170,7 +170,8 @@ def _get_other_cat_for_thought(
     if main_cat in cat_list:
         cat_list.remove(main_cat)
 
-    cat_list = [c for c in cat_list if not c.faded]
+    # LGG: an unborn cat (the player's cat before birth) isn't anyone to think about yet
+    cat_list = [c for c in cat_list if not c.faded and c.moons >= 0]
 
     if not cat_list:
         return None

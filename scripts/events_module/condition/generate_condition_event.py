@@ -18,11 +18,15 @@ def generate_condition_event(path: str, involved_cats: dict, clan) -> EventInfor
     :param path: The path to the required condition events
     """
     possible_events = load_text_pool_events(path)
+    # LGG: the cats in the event come from the sick cat's own Clan. In multi clan mode a healer
+    # from any Clan used to treat them
+    group_ID = clan.group_ID if clan else None
+    clan_cats = [c for c in Cat.all_cats_list if not group_ID or c.status.group_ID == group_ID]
 
     chosen_event, involved_cats = get_valid_event(
         primary_cat=involved_cats.get("m_c", None),
         involved_cats=involved_cats,
-        interactable_cats=Cat.all_cats_list,
+        interactable_cats=clan_cats,
         possible_events=possible_events,
         frequency_active=False,
         clan=clan

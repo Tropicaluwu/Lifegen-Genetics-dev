@@ -1,3 +1,13 @@
+<strong>Lifegen Genetics v1.3.6</strong>
+
+Changes:
+- Brought up to date with Genemod from November 27, 2026: in multi clan mode, cats in a new Clan know the other Clans from the start, and the genotype search finds more polygenes
+
+Fixes:
+- In multi clan mode, illness and injury events name cats from the sick cat's own Clan, not a healer from another Clan (a player report)
+- Clicking quickly through relationship pages no longer crashes the game or goes into negative pages (a player report)
+- Thoughts no longer name the player's cat before they're born (a player report)
+
 <strong>Lifegen Genetics v1.3.5</strong>
 
 Changes:

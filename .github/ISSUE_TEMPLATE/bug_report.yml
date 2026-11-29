@@ -1,0 +1,49 @@
+name: Bug report
+description: Something in Lifegen Genetics isn't working right
+title: "[BUG] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please check the [existing issues](https://github.com/Tropicaluwu/Lifegen-Genetics-dev/issues) first, in case someone already reported it.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The version is in the bottom right corner of the game.
+      placeholder: v1.3.6
+    validations:
+      required: true
+  - type: dropdown
+    id: system
+    attributes:
+      label: System
+      options:
+        - Windows
+        - Mac
+        - Linux
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should have happened
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to make it happen
+      placeholder: |
+        1.
+        2.
+        3.
+  - type: textarea
+    id: error
+    attributes:
+      label: Error text or screenshot
+      description: If the game crashed, paste the error text here. You can drag screenshots or a zipped save into this box.

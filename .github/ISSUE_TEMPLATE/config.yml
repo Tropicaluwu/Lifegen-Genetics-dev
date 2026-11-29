@@ -1,1 +1,5 @@
 blank_issues_enabled: false
+contact_links:
+  - name: Questions, help and ideas
+    url: https://discord.gg/Kxdvk5eXC9
+    about: Ask on the Discord server, and share ideas for new features there too.

@@ -437,6 +437,10 @@ class RelationshipScreen(Screens):
             self.prior_chunk.clear()
             return
 
+        # LGG: quick clicks on an arrow can land before it's disabled, which went past the last page
+        # (a crash) or below the first (negative pages)
+        self.current_page = max(1, min(self.current_page, len(self.chunks)))
+
         # PAGE ARROWS
         self.elements["page_number"].set_text(f"{self.current_page}/{len(self.chunks)}")
         if self.current_page == len(self.chunks):
