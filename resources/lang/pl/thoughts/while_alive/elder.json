@@ -86,6 +86,7 @@
                 }
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "status": [
                     "apprentice"
                 ]
@@ -131,6 +132,7 @@
                 }
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "status": [
                     "leader"
                 ]
@@ -175,6 +177,7 @@
                 }
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "age": [
                     "kitten",
                     "adolescent",
@@ -201,6 +204,7 @@
                 }
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "status": [
                     "leader"
                 ]
@@ -248,6 +252,7 @@
                 }
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "status": [
                     "apprentice"
                 ]
@@ -334,6 +339,7 @@
                 }
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "status": [
                     "apprentice"
                 ]
@@ -439,6 +445,7 @@
                 }
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "status": [
                     "apprentice"
                 ]
@@ -527,6 +534,7 @@
                 }
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "status": [
                     "apprentice"
                 ]
@@ -658,6 +666,7 @@
                 }
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "status": [
                     "apprentice"
                 ]
@@ -683,6 +692,7 @@
                 }
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "status": [
                     "leader"
                 ]
@@ -771,6 +781,7 @@
                 }
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "status": [
                     "apprentice"
                 ]
@@ -837,6 +848,7 @@
                 }
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "status": [
                     "apprentice"
                 ]
@@ -883,6 +895,7 @@
                 }
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "age": [
                     "kitten",
                     "adolescent",
@@ -970,6 +983,7 @@
                 }
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "status": [
                     "kitten"
                 ]
@@ -1015,6 +1029,7 @@
                 }
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "age": [
                     "kitten",
                     "adolescent",
@@ -1103,6 +1118,7 @@
                 }
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "status": [
                     "medicine cat"
                 ]
@@ -1210,6 +1226,7 @@
                 }
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "status": [
                     "leader"
                 ]
@@ -1377,6 +1394,7 @@
                 }
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "status": [
                     "apprentice"
                 ]
@@ -1423,6 +1441,7 @@
                 }
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "status": [
                     "kitten"
                 ]
@@ -1449,6 +1468,7 @@
                 }
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "status": [
                     "leader"
                 ],
@@ -1484,6 +1504,7 @@
                 }
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "status": [
                     "leader"
                 ],
@@ -1513,6 +1534,7 @@
                 ]
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "age": [
                     "kitten",
                     "adolescent",
@@ -1534,6 +1556,7 @@
                 ]
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "status": [
                     "apprentice"
                 ]
@@ -1552,6 +1575,7 @@
                 ]
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "status": [
                     "leader"
                 ]
@@ -1627,6 +1651,7 @@
                 ]
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "age": [
                     "newborn"
                 ]
@@ -1839,6 +1864,7 @@
                 }
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "age": [
                     "young adult",
                     "adult",
@@ -2040,6 +2066,7 @@
                 }
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "age": [
                     "young adult",
                     "adult",
@@ -2069,6 +2096,7 @@
                 }
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "status": [
                     "apprentice",
                     "medicine cat apprentice",
@@ -2128,6 +2156,7 @@
                 }
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "status": [
                     "apprentice",
                     "medicine cat apprentice",
@@ -2214,6 +2243,7 @@
                 }
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "status": [
                     "apprentice"
                 ]
@@ -2359,6 +2389,7 @@
                 }
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "status": [
                     "kitten"
                 ]
@@ -2480,6 +2511,7 @@
                 }
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "status": [
                     "apprentice"
                 ]
@@ -2504,6 +2536,7 @@
                 }
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "status": [
                     "any"
                 ]

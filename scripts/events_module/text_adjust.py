@@ -402,8 +402,14 @@ def event_text_adjust(
     # LG
     if not chosen_lifegen_cats:
         chosen_lifegen_cats = []
+    # LG: no Clan given means the main cat's own Clan (other Clans' mates were celebrated by the player's Clan)
     if clan is None:
         clan = game.clan
+        if main_cat is not None and game.clan:
+            try:
+                clan = main_cat.status.fetch_clan_object(game.clan) or game.clan
+            except AttributeError:
+                pass
 
     if not text:
         text = "This should not appear, report as a bug please! Tried to adjust the text, but no text was provided."

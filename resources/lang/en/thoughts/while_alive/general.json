@@ -1662,7 +1662,7 @@
                     ]
                 }
             },
-            "r_c": {}
+            "r_c": {"group": ["-afterlife"]}
         }
     },
     {
@@ -1864,7 +1864,7 @@
     ],
     "involved_cats": {
         "m_c": {},
-        "r_c": {}
+        "r_c": {"group": ["-afterlife"]}
         },
         "relationship_constraint": [
             {
@@ -1898,6 +1898,7 @@
     "involved_cats": {
         "m_c": {},
         "r_c": {
+            "group": ["-afterlife"],
             "age": ["-kitten", "-newborn"]
         }
         },
@@ -1930,6 +1931,7 @@
     "involved_cats": {
         "m_c": {},
         "r_c": {
+            "group": ["-afterlife"],
             "age": ["newborn", "kitten"]
         }
         },

@@ -384,6 +384,7 @@
         ],
         "involved_cats": {
             "r_c": {
+                "group": ["-afterlife"],
                 "stat": {
                     "trait": [
                         "charismatic",

@@ -997,6 +997,7 @@
                 ]
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "age": [
                     "newborn"
                 ]

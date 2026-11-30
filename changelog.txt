@@ -1,3 +1,9 @@
+<strong>Lifegen Genetics v1.3.7</strong>
+
+Fixes:
+- In multi clan mode, events about another Clan's cats name that Clan, not the player's (the player's Clan was celebrating other Clans' new mates) (a player report)
+- Kits no longer wonder if a dead cat will mentor them, and other thoughts about living Clanmates no longer name dead cats (a player report)
+
 <strong>Lifegen Genetics v1.3.6</strong>
 
 Changes:

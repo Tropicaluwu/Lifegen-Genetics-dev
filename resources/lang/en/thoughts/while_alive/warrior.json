@@ -46,6 +46,7 @@
         ],
         "involved_cats": {
             "r_c": {
+                "group": ["-afterlife"],
                 "status": [
                     "deputy"
                 ]

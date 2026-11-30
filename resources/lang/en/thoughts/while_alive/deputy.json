@@ -91,6 +91,7 @@
                 }
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "status": [
                     "leader"
                 ]
@@ -197,6 +198,7 @@
                 }
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "status": [
                     "warrior"
                 ]
@@ -391,6 +393,7 @@
                 }
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "status": [
                     "leader"
                 ]
@@ -569,6 +572,7 @@
                 }
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "status": [
                     "leader"
                 ]

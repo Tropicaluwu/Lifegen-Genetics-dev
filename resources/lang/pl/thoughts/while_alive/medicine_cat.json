@@ -37,6 +37,7 @@
         ],
         "involved_cats": {
             "r_c": {
+                "group": ["-afterlife"],
                 "status": [
                     "apprentice",
                     "kitten"
@@ -133,6 +134,7 @@
                 }
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "status": [
                     "leader"
                 ]
@@ -154,6 +156,7 @@
                 }
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "status": [
                     "kitten"
                 ]
@@ -174,6 +177,7 @@
                 }
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "status": [
                     "deputy"
                 ]
@@ -250,6 +254,7 @@
                 }
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "status": [
                     "leader"
                 ]
@@ -301,6 +306,7 @@
                 }
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "status": [
                     "apprentice"
                 ]
@@ -406,6 +412,7 @@
                 }
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "status": [
                     "apprentice",
                     "medicine cat apprentice",
@@ -527,6 +534,7 @@
                 }
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "status": [
                     "leader"
                 ]
@@ -547,6 +555,7 @@
                 }
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "status": [
                     "newborn"
                 ]
@@ -604,6 +613,7 @@
                 }
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "health": {
                     "condition": [
                         "bruises",
@@ -678,6 +688,7 @@
                 }
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "status": [
                     "kitten"
                 ]
@@ -779,6 +790,7 @@
                 }
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "status": [
                     "newborn",
                     "kitten"
@@ -1006,6 +1018,7 @@
         ],
         "involved_cats": {
             "r_c": {
+                "group": ["-afterlife"],
                 "health": {
                     "condition": [
                         "scrapes",
@@ -1057,6 +1070,7 @@
         ],
         "involved_cats": {
             "r_c": {
+                "group": ["-afterlife"],
                 "health": {
                     "condition": [
                         "scrapes",
@@ -1087,6 +1101,7 @@
         ],
         "involved_cats": {
             "r_c": {
+                "group": ["-afterlife"],
                 "health": {
                     "condition": [
                         "bruises",
@@ -1110,6 +1125,7 @@
         ],
         "involved_cats": {
             "r_c": {
+                "group": ["-afterlife"],
                 "health": {
                     "condition": [
                         "claw_wound",
@@ -1139,6 +1155,7 @@
         ],
         "involved_cats": {
             "r_c": {
+                "group": ["-afterlife"],
                 "health": {
                     "condition": [
                         "broken_jaw",
@@ -1163,6 +1180,7 @@
         ],
         "involved_cats": {
             "r_c": {
+                "group": ["-afterlife"],
                 "health": {
                     "condition": [
                         "running_nose",
@@ -1183,6 +1201,7 @@
         ],
         "involved_cats": {
             "r_c": {
+                "group": ["-afterlife"],
                 "health": {
                     "condition": [
                         "heat_stroke",
@@ -1208,6 +1227,7 @@
         ],
         "involved_cats": {
             "r_c": {
+                "group": ["-afterlife"],
                 "health": {
                     "condition": [
                         "greencough",
@@ -1228,6 +1248,7 @@
         ],
         "involved_cats": {
             "r_c": {
+                "group": ["-afterlife"],
                 "health": {
                     "condition": [
                         "pregnant"
@@ -1250,6 +1271,7 @@
                 ]
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "age": [
                     "newborn"
                 ]
@@ -1271,6 +1293,7 @@
                 ]
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "health": {
                     "condition": [
                         "recovering_from_birth"

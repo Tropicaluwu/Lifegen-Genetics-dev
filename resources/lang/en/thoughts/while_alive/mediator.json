@@ -57,6 +57,7 @@
         ],
         "involved_cats": {
             "r_c": {
+                "group": ["-afterlife"],
                 "status": [
                     "kitten"
                 ]
@@ -88,6 +89,7 @@
         ],
         "involved_cats": {
             "r_c": {
+                "group": ["-afterlife"],
                 "status": [
                     "elder"
                 ]
@@ -286,6 +288,7 @@
                 ]
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "status": [
                     "newborn"
                 ]
