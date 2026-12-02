@@ -1,3 +1,4 @@
+import copy
 import logging
 from html import escape
 from random import choice, randint, random, randrange
@@ -135,15 +136,17 @@ def execute_outcome(
     _handle_future_event(event, event_involved_cats, clan)
 
     # just gonna make this a copy so that we don't accidentally change the base info
-    rel_changes = event.relationship_changes.copy()
+    # LGG: a deep copy, the shallow one wrote the filled-in log back into the event's own text
+    rel_changes = copy.deepcopy(event.relationship_changes)
     for block in rel_changes:
         if "log" in block:
             for group in block["log"]:
+                # LGG: c_n is the event's own Clan, an other Clan's patrol said the player's Clan
                 block["log"][group] = event_text_adjust(
                     Cat,
                     block["log"][group],
                     involved_cat_dict=event_involved_cats,
-                    clan=game.clan,
+                    clan=clan,
                     other_clan=other_clan[0] if isinstance(other_clan, list) else other_clan,
                     chosen_poi=chosen_poi,
                 )

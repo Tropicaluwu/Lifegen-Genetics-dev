@@ -40,8 +40,9 @@ def add_dependents_to_clan(cat: "Cat", clan, add_kits=True) -> List[str]:
         ):
             if add_kits:
                 child.history.add_beginning()
+                # LGG: the kits go with their parent, not always to the player's Clan
                 child.status.add_to_group(
-                    new_group_ID=CatGroup.PLAYER_CLAN_ID, age=child.age
+                    new_group_ID=clan or CatGroup.PLAYER_CLAN_ID, age=child.age
                 )
             
             if game.clan:

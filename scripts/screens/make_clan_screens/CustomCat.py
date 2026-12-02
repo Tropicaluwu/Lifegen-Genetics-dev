@@ -1889,7 +1889,15 @@ class CustomCatScreen(MakeClanScreenBase):
         # a tortie with patches of a color a real tortie can't have: a chimera, the patches
         # being a second set of genes in that color
         chimera_color = self.gene_edits.get("Tortie color", "Natural")
+        # LG: picking the color a real tortie's patches have (Red on a black cat) by name is
+        # the same as Natural, not a chimera
+        if chimera_color == gene_menus.RED_COLORS.get((gene_menus.shown(genes, "dilute"),
+                                                       gene_menus.shown(genes, "pinkdilute"))):
+            chimera_color = "Natural"
         chimera_pattern = self.gene_edits.get("Tortie pattern", "Same as cat")
+        # LGG: the cat's own pattern picked by name is the same as Same as cat, not a chimera
+        if chimera_pattern == gene_menus.get_pattern(genes):
+            chimera_pattern = "Same as cat"
         is_chimera = self.tortie_enabled and (chimera_color != "Natural" or chimera_pattern != "Same as cat")
         if is_chimera:
             patches = [p.replace("rev", "") for p in (genes.tortiepattern.get("0") or ["ONE"])]

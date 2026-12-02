@@ -363,6 +363,9 @@ class FreshkillPile:
         self.is_manual_feeding = is_manual_feeding
 
         self.fed_kits, self.queens = self._find_kitten_and_queen(cats_to_feed)
+        # LGG: a kit the player feeds by hand still eats, or a hungry nursing kit could never be fed
+        if is_manual_feeding:
+            self.fed_kits = []
 
         # PRIORITIES
         if get_clan_setting("sick_injured_first"):

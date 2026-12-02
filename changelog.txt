@@ -1,3 +1,12 @@
+<strong>Lifegen Genetics v1.3.8</strong>
+
+Fixes:
+- Cat maker: picking None for vitiligo takes the vitiligo gene away too (it stayed, and could show as the cat grew up) (a player report)
+- Cat maker: picking the tortie color a real tortie has (like Red on a black cat), or the cat's own pattern as the tortie pattern, no longer makes a chimera, so going back to them takes the chimera away (a player report)
+- Feeding a nursing kit by hand works again (kits under 3 moons with their mother stayed hungry no matter how often they were fed) (a player report)
+- In multi clan mode, relationship logs from another Clan's patrol name that Clan, not the player's (a cat who joined FlickClan was "invited to ShiveringClan") (a player report)
+- In multi clan mode, kits who come along when their parent joins another Clan join that Clan too, not the player's
+
 <strong>Lifegen Genetics v1.3.7</strong>
 
 Fixes:
