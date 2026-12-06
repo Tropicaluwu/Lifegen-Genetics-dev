@@ -604,7 +604,7 @@
             "Found {PRONOUN/m_c/self} among an eerie, misty landscape before waking up in a panic",
             "Is debating with {PRONOUN/m_c/self} about training in the Dark Forest instead of with {PRONOUN/m_c/poss} mentor",
             "Prefers the company of the cold and sinister Dark Forest than {PRONOUN/m_c/poss} Clanmates",
-            "Feels as if {PRONOUN/m_c/subject} {VERB/m_c/is/are} growing far powerful in the Dark Forest than with {PRONOUN/m_c/poss} mentor"
+            "Feels as if {PRONOUN/m_c/subject} {VERB/m_c/are/is} growing far powerful in the Dark Forest than with {PRONOUN/m_c/poss} mentor"
         ],
         "involved_cats": {
             "m_c": {
@@ -2324,7 +2324,7 @@
             "Found {PRONOUN/m_c/self} among an eerie, misty landscape before waking up in a panic",
             "Is debating with {PRONOUN/m_c/self} about training in the Dark Forest instead of with {PRONOUN/m_c/poss} mentor",
             "Prefers the company of the cold and sinister Dark Forest than {PRONOUN/m_c/poss} Clanmates",
-            "Feels as if {PRONOUN/m_c/subject} {VERB/m_c/is/are} growing far powerful in the Dark Forest than with {PRONOUN/m_c/poss} mentor"
+            "Feels as if {PRONOUN/m_c/subject} {VERB/m_c/are/is} growing far powerful in the Dark Forest than with {PRONOUN/m_c/poss} mentor"
         ],
         "involved_cats": {
             "m_c": {

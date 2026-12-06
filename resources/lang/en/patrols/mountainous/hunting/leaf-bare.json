@@ -1644,7 +1644,7 @@
             {
                 "frequency": 4,
                 "strings": [
-                    "They catch the blue jay, and s_c0 quickly bites up the blood-riddled snow, then lingers behind to wait. {PRONOUN/s_c0/subject/CAP} {VERB/s_c0/come/comes} back with two more mice! {PRONOUN/s_c0/subject/CAP} {VERB/s_c0/explain/explains} the blue jay was eating something mice also liked, and {VERB/s_c0/was/were} hoping {PRONOUN/s_c0/subject} might catch some with the same bait."
+                    "They catch the blue jay, and s_c0 quickly bites up the blood-riddled snow, then lingers behind to wait. {PRONOUN/s_c0/subject/CAP} {VERB/s_c0/come/comes} back with two more mice! {PRONOUN/s_c0/subject/CAP} {VERB/s_c0/explain/explains} the blue jay was eating something mice also liked, and {VERB/s_c0/were/was} hoping {PRONOUN/s_c0/subject} might catch some with the same bait."
                 ],
                 "involved_cats": {
                     "s_c0": {

@@ -25143,7 +25143,7 @@
             "[While tucking into a Sunhigh meal, you feel eyes boring into the back of your head.]",
             "[Looking around camp, it doesn't take you long to find the source. Little as {PRONOUN/t_c/subject} may be, t_c isn't exactly the best at hiding.]",
             "[{PRONOUN/t_c/subject/CAP}  {VERB/t_c/watches/watch} you eat from the sidelines of camp with eyes big as moons.]",
-            "[You lean over, offering a wordless opening at your side, but the moment t_c realizes that {PRONOUN/t_c/subject} {VERB/t_c/has/have} been spotted, {PRONOUN/t_c/subject} {VERB/t_c/skitters/skitter} off.]"
+            "[You lean over, offering a wordless opening at your side, but the moment t_c realizes that {PRONOUN/t_c/subject} {VERB/t_c/have/has} been spotted, {PRONOUN/t_c/subject} {VERB/t_c/skitters/skitter} off.]"
         ],
         "intro_scene_effects": {
             "relationships": [

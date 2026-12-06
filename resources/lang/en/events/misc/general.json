@@ -1043,17 +1043,17 @@
         "sub_type": [
             "murder_reveal"
         ],
-        "tags": [ "clan:leader" ],
+        "tags": [ "clan:leader", "clan_wide" ],
         "frequency": 2,
-        "event_text": "m_c called a Clan meeting and revealed that r_c was responsible for taking mur_c's life. With the Clan leader against {PRONOUN/r_c/object}, r_c's place in the Clan was thrown into jeopardy.",
+        "event_text": "r_c called a Clan meeting and revealed that m_c was responsible for taking mur_c's life. With the Clan leader against {PRONOUN/m_c/object}, m_c's place in the Clan was thrown into jeopardy.",
         "m_c": {
             "status": [
-                "leader"
+                "any"
             ]
         },
         "r_c": {
             "status": [
-                "any"
+                "leader"
             ]
         },
         "relationships": [
@@ -1072,7 +1072,7 @@
                 ],
                 "amount": -30,
                 "log": {
-                    "cats_from": "m_c discovered r_c's crimes and revealed them to the Clan."
+                    "cats_from": "r_c discovered m_c's crimes and revealed them to the Clan."
                 }
             },
             {
@@ -11300,6 +11300,12 @@
         ],
         "frequency": 4,
         "event_text": "m_c stumbled upon a o_c_n warrior attempting to pack a wound with leaves. Without help, they'd soon have been hunting with their ancestors. It would be so easy to just... walk past. But {PRONOUN/m_c/subject} couldn't. A few berries placed into their jaws with some soothing words... and that's one less o_c_n cat to deal with.",
+        "history": [
+            {
+                "cats": ["n_c:0"],
+                "death": "m_c was badly wounded, and a c_n healer fed {PRONOUN/m_c/object} deathberries instead of helping."
+            }
+        ],
         "m_c": {
             "status": [
                 "healer",
@@ -11341,6 +11347,12 @@
         ],
         "frequency": 4,
         "event_text": "A severely injured o_c_n warrior stumbled upon m_c, out collecting herbs. It was clear that no amount of intervention would save them. m_c soothingly offered a pawful of small red berries to ease their journey to Silverpelt.",
+        "history": [
+            {
+                "cats": ["n_c:0"],
+                "death": "m_c died of {PRONOUN/m_c/poss} wounds after a c_n healer gave {PRONOUN/m_c/object} deathberries to ease the pain."
+            }
+        ],
         "m_c": {
             "status": [
                 "healer",
@@ -11384,6 +11396,12 @@
         ],
         "frequency": 4,
         "event_text": "A severely injured o_c_n warrior stumbled upon m_c, out collecting herbs. It was clear that no amount of intervention will save them. m_c told them this with no small amount of personal satisfaction, watching passively as they slowly succumb.",
+        "history": [
+            {
+                "cats": ["n_c:0"],
+                "death": "m_c died of {PRONOUN/m_c/poss} wounds while a c_n healer watched and did nothing."
+            }
+        ],
         "m_c": {
             "status": [
                 "healer",
@@ -11837,6 +11855,12 @@
         ],
         "frequency": 2,
         "event_text": "In a vicious fight with o_c_n, m_c killed a o_c_n warrior.",
+        "history": [
+            {
+                "cats": ["n_c:0"],
+                "death": "m_c was killed in a battle with c_n."
+            }
+        ],
         "m_c": {
             "status": [
                 "warrior",
@@ -11882,6 +11906,12 @@
         ],
         "frequency": 2,
         "event_text": "In a vicious fight with o_c_n, m_c killed a o_c_n apprentice.",
+        "history": [
+            {
+                "cats": ["n_c:0"],
+                "death": "m_c was killed in a battle with c_n."
+            }
+        ],
         "m_c": {
             "status": [
                 "warrior",
@@ -12660,6 +12690,12 @@
         ],
         "frequency": 1,
         "event_text": "During a raid on o_c_n camp, m_c killed a kit.",
+        "history": [
+            {
+                "cats": ["n_c:0"],
+                "death": "m_c was killed when c_n raided {PRONOUN/m_c/poss} camp."
+            }
+        ],
         "m_c": {
             "status": [
                 "warrior",
@@ -14747,6 +14783,12 @@
         "tags": [ ],
         "frequency": 2,
         "event_text": "m_c was seen speaking to n_c:0 on the border. n_c:0 later attacked r_c's patrol, but {PRONOUN/n_c:0/subject} underestimated r_c's strength, and r_c, fighting for {PRONOUN/r_c/poss} life, killed {PRONOUN/n_c:0/object}.",
+        "history": [
+            {
+                "cats": ["n_c:0"],
+                "death": "m_c was killed by r_c after attacking a c_n patrol."
+            }
+        ],
         "m_c": {
             "age": [ "young adult", "adult", "senior adult" ]
         },

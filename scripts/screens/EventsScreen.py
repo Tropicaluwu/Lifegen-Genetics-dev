@@ -566,16 +566,13 @@ class EventsScreen(Screens):
             text_kwargs={"count": game.clan.age},
         )
         if game.clan.game_mode == "cruel_season":
+            # LGG: left of the Clan symbol, the spot right of the season text is your cat's
             self.clan_info["view_cards"] = UIImageButton(
-                ui_scale(pygame.Rect((0, 0), (38, 50))),
+                ui_scale(pygame.Rect((55, 155), (38, 50))),
                 "",
                 manager=MANAGER,
                 object_id="#view_cards_button",
-                container=self.clan_info["container"],
-                anchors={
-                    "centery": "centery",
-                    "left_target": self.clan_info["season"],
-                },
+                container=self.event_screen_container,
             )
         self.timeskip_button = UISurfaceImageButton(
             ui_scale(pygame.Rect((248, 223) if game.clan.clancount != 'multiclan' else (195, 223), (180, 30))),

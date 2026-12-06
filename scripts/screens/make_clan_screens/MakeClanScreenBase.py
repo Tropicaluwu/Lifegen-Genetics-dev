@@ -329,6 +329,9 @@ class MakeClanScreenBase(Screens):
         # only kittens count, quick start's possible cats are grown
         possible_kits = [c for c in possible_kits if c.status.rank.is_baby()]
         kit_num = min(choice([0, 0, 0, 0, 0, 1, 1, 1, 2]), len(possible_kits))
+        # LGG: a card that sets the starting numbers (Lone Steps) gets no extra kits
+        if set(self.clan_info.cruel_cards) & set(constants.CRUEL_CARDS_CONFLICTS.get("starting_numbers", [])):
+            kit_num = 0
         for i in range(kit_num):
             kit = choice(possible_kits)
             possible_kits.remove(kit)

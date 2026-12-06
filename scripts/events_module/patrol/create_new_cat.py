@@ -728,7 +728,15 @@ def _get_id_for_group(
             if group == CatGroup.OTHER_CLAN and (other_clan and ID != other_clan.group_ID or ID == clan.group_ID):
                 continue
             possible_groups.append(ID)
+        # LGG: another Clan's patrol can have the player's Clan as its other Clan, and the
+        # player's Clan is a player_clan group, not other_clan (crashed on an empty list)
+        elif (CatGroup.OTHER_CLAN in group_list and other_clan and ID == other_clan.group_ID
+              and ID != clan.group_ID):
+            possible_groups.append(ID)
 
+    if not possible_groups and CatGroup.OTHER_CLAN in group_list:
+        possible_groups = [ID for ID, group in game.used_group_IDs.items()
+                           if group in (CatGroup.OTHER_CLAN, CatGroup.PLAYER_CLAN) and ID != clan.group_ID]
     group = choice(possible_groups)
     return group
 

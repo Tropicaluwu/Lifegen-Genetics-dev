@@ -890,6 +890,11 @@ class ShortEvent:
                             new_cat.history.add_death(
                                 death_history, other_cat=self.random_cat
                             )
+        # LGG: a cat the event killed with no death line of its own still gets one
+        for new_cat_list in self.new_cats:
+            for new_cat in new_cat_list if isinstance(new_cat_list, list) else []:
+                if new_cat.dead and not new_cat.history.died_by:
+                    new_cat.history.add_death(i18n.t("cat.history.unknown_death"))
 
     def handle_injury(self):
         """

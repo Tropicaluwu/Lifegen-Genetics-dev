@@ -2299,6 +2299,12 @@
         "tags": [ ],
         "frequency": 1,
         "event_text": "A loner named n_c:0 seeks m_c's help with kitting. As n_c:0 feared, the birth is hard, and even m_c's knowledge cannot save {PRONOUN/n_c:0/object}. The Clan is left with n_c:0's litter.",
+        "history": [
+            {
+                "cats": ["n_c:0"],
+                "death": "m_c died giving birth in c_n's camp."
+            }
+        ],
         "m_c": {
             "status": [ "medicine cat" ]
         },
@@ -2341,6 +2347,12 @@
         "tags": [ ],
         "frequency": 1,
         "event_text": "A loner named n_c:0 seeks m_c's help with kitting. As n_c:0 feared, the birth is hard. m_c watches {PRONOUN/n_c:0/object} struggle and bleed out. The Clan could use more kits, after all.",
+        "history": [
+            {
+                "cats": ["n_c:0"],
+                "death": "m_c bled out giving birth while a c_n healer watched and did nothing."
+            }
+        ],
         "m_c": {
             "status": [ "medicine cat" ],
             "trait": [ "bloodthirsty", "cold", "cunning" ]
@@ -2535,6 +2547,12 @@
         "tags": [ ],
         "frequency": 1,
         "event_text": "A loner named n_c:0 seeks m_c's help with kitting. After the birth, r_c orders n_c:0 to leave camp. These kits belong to c_n, now. n_c:0 fights with all the fury of a new parent, but {PRONOUN/n_c:0/subject}{VERB/n_c:0/'re/'s} weak from the birth. The body is buried far from camp, where the kits will never find it.",
+        "history": [
+            {
+                "cats": ["n_c:0"],
+                "death": "m_c was killed fighting c_n for {PRONOUN/m_c/poss} newborn kits."
+            }
+        ],
         "m_c": {
             "status": [ "medicine cat" ]
         },
@@ -2919,6 +2937,12 @@
         "tags": [ ],
         "frequency": 1,
         "event_text": "A loner named n_c:0 seeks m_c's help with kitting. As n_c:0 feared, the birth is hard, and m_c cannot save {PRONOUN/n_c:0/object}. r_c organizes a search party to track down any cat who knew n_c:0. c_n finds n_c:1, who agrees to raise the kits in n_c:0's memory.",
+        "history": [
+            {
+                "cats": ["n_c:0"],
+                "death": "m_c died giving birth in c_n's camp."
+            }
+        ],
         "m_c": {
             "status": [ "medicine cat" ]
         },
@@ -3887,6 +3911,12 @@
         "tags": [],
         "frequency": 1,
         "event_text": "m_c is called to the camp's entrance where n_c:0 waits, head ducked in respect. n_c:0 apologizes for any misdeeds, mischief, or hardship {PRONOUN/n_c:0/subject}{VERB/n_c:0/'ve/'s} caused c_n in the past and asks to join the Clan. m_c ruthlessly uses the opportunity to slay the nuisance where {PRONOUN/n_c:0/subject} {VERB/n_c:0/stand/stands}.",
+        "history": [
+            {
+                "cats": ["n_c:0"],
+                "death": "m_c was killed at c_n's camp entrance while asking to join the Clan."
+            }
+        ],
         "m_c": {
             "status": [
                 "leader"
@@ -3966,6 +3996,12 @@
         "tags": [],
         "frequency": 1,
         "event_text": "m_c is called to the camp's entrance where n_c:0 waits, head ducked in respect. n_c:0 apologizes for any misdeeds, mischief, or hardship {PRONOUN/n_c:0/subject}{VERB/n_c:0/'ve/'s} caused c_n in the past and asks to join the Clan. m_c ruthlessly uses the opportunity to slay the nuisance where {PRONOUN/n_c:0/subject} {VERB/n_c:0/stand/stands}.",
+        "history": [
+            {
+                "cats": ["n_c:0"],
+                "death": "m_c was killed at c_n's camp entrance while asking to join the Clan."
+            }
+        ],
         "m_c": {
             "status": [
                 "leader"

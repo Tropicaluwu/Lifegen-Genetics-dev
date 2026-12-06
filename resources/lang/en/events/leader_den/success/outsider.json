@@ -612,7 +612,7 @@
   },
   {
     "interaction_type": "invite",
-    "event_text": "c_n approaches m_c warily, reassuring {PRONOUN/m_c/object} that the rumors about c_n's relationship with outsiders aren't true. m_c is baffled; {PRONOUN/m_c/subject} {VERB/m_c/has/have}n't heard any rumors! {PRONOUN/m_c/subject/CAP} {VERB/m_c/agree/agrees} to join.",
+    "event_text": "c_n approaches m_c warily, reassuring {PRONOUN/m_c/object} that the rumors about c_n's relationship with outsiders aren't true. m_c is baffled; {PRONOUN/m_c/subject} {VERB/m_c/have/has}n't heard any rumors! {PRONOUN/m_c/subject/CAP} {VERB/m_c/agree/agrees} to join.",
     "reputation": ["hostile"],
     "rep_change": 3,
     "m_c": {

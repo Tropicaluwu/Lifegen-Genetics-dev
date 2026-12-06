@@ -1,3 +1,17 @@
+<strong>Lifegen Genetics v1.3.9</strong>
+
+Fixes:
+- Cats killed by some events (battles with other Clans, hard births, a healer's deathberries) get a cause of death in their history, it was missing (a player report)
+- Multi clan mode: a rare patrol crash when another Clan's patrol met a cat from the player's Clan (player logs)
+- A rare crash on border patrols, from one patrol picture with no transparency (a player report)
+- A leader who killed someone no longer names an innocent cat as the killer when the murder comes out (a player report)
+- Lone Steps starts with one cat, no extra kits join at the start (a player report)
+- Starting a new life shows the Clan's own symbol, not the default one (a player report)
+- Cruel Season: the card button on the Events screen no longer covers the player's cat (a player report)
+- A queen who joins a Clan with kits can't have them born a moon or two apart from her other litter, they're the same litter then (a player report)
+- Some lines said "were" for one cat ("when she were talking")
+- The player's cat's family shares their breed: made-up parents and siblings are the same breed (it showed with the Pedigreed card), and a Clanmate parent passes on their breed (a player report)
+
 <strong>Lifegen Genetics v1.3.8</strong>
 
 Fixes:

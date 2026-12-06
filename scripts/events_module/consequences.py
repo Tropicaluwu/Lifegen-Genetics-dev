@@ -123,6 +123,18 @@ def create_bio_parents(Cat, flip=False, second_parent=True, age=None, clan=None)
 
     return [blood_parent, blood_parent2, par2geno]
 
+def _litter_age_fits(age, *parents):
+    """LGG: a parent can't have two litters born a moon or two apart. If an existing
+    parent already has kits that close in age, the new kits are part of that litter instead"""
+    ids = {p.ID for p in parents if p is not None and p.ID in Cat.all_cats}
+    if not ids:
+        return age
+    for kid in Cat.all_cats_list:
+        if (kid.parent1 in ids or kid.parent2 in ids) and not kid.dead and 0 < abs(kid.moons - age) < 3:
+            return kid.moons
+    return age
+
+
 def create_new_cat_block(
     Cat: Optional["Cat"],
     Relationship,
@@ -353,6 +365,9 @@ def create_new_cat_block(
                 Cat.age_moons[CatAge.KITTEN][0],
                 Cat.age_moons[CatAge.KITTEN][1],
             )
+        age = _litter_age_fits(age, parent1, parent2)
+        if age > 0 and rank == CatRank.NEWBORN:
+            rank = CatRank.KITTEN
 
     # CHOOSE DEFAULT BACKSTORY BASED ON CAT TYPE, STATUS
     if rank in (CatRank.KITTEN, CatRank.NEWBORN):

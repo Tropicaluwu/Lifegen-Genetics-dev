@@ -1466,6 +1466,26 @@ def match_parents_to_kit(kit, parents):
         _copy_white(kit, parent)
 
 
+def match_breeds_to_kit(kit, parents, made_up):
+    """LGG: breeds are inherited like genes. Parents made up for your cat's birth get your cat's
+    breeds; with a real parent, your cat's breeds come half from each parent, like any kit's"""
+    parents = [p for p in parents if p]
+    if not parents:
+        return
+    kit_breeds = dict(kit.phenotype.breeds)
+    for parent in parents:
+        if parent in made_up:
+            parent.phenotype.breeds = dict(kit_breeds)
+    if all(p in made_up for p in parents):
+        return
+    blended = {}
+    for parent in parents:
+        for breed, share in parent.phenotype.breeds.items():
+            if share >= 0.1:
+                blended[breed] = blended.get(breed, 0) + share / len(parents)
+    kit.phenotype.breeds = blended
+
+
 def _copy_white(kit, cat):
     """The white patches are picked at random from the white genes, so family wouldn't share them"""
     cat.phenotype.white_pattern = deepcopy(kit.phenotype.white_pattern)
@@ -2098,6 +2118,7 @@ def generate_birth_event():
     match_parents_to_kit(
         game.clan.your_cat, [p for p in (parent1, parent2) if p in made_up_parents]
     )
+    match_breeds_to_kit(game.clan.your_cat, (parent1, parent2), made_up_parents)
     siblings = (
         create_siblings(parent1, parent2, adoptive_parents)
         if random.randint(1, 4) != 1

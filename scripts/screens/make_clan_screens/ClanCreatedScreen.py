@@ -7,7 +7,7 @@ from scripts.cat.sprites.display_sprites import generate_sprite
 from scripts.config import get_config
 
 from scripts.game_structure.game import Switch
-from scripts.game_structure.game.switches import switch_set_value
+from scripts.game_structure.game.switches import switch_get_value, switch_set_value
 from scripts.game_structure.screen_settings import MANAGER
 from scripts.screens.enums import GameScreen
 from scripts.screens.make_clan_screens.MakeClanScreenBase import MakeClanScreenBase
@@ -28,10 +28,14 @@ class ClanCreatedScreen(MakeClanScreenBase):
         self.elements["previous_step"].hide()
         self.elements["next_step"].hide()
 
+        # LGG: a new life keeps the Clan's own symbol (clan_info has none then)
+        symbol = self.clan_info.symbol
+        if switch_get_value(Switch.customise_new_life) and game.clan and game.clan.chosen_symbol:
+            symbol = game.clan.chosen_symbol
         self.elements["selected_symbol"] = pygame_gui.elements.UIImage(
             ui_scale(pygame.Rect((350, 105), (100, 100))),
             pygame.transform.scale(
-                sprites.get_symbol(self.clan_info.symbol),
+                sprites.get_symbol(symbol),
                 ui_scale_dimensions((100, 100)),
             ).convert_alpha(),
             object_id="#selected_symbol",
