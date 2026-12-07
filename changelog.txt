@@ -1,3 +1,9 @@
+<strong>Lifegen Genetics v1.4.0</strong>
+
+New:
+- A Windows app: download it from the download page, extract the zip and double-click LifeGenGenetics, nothing to install. It has an update button that downloads the new version and restarts by itself. Your Clans are kept outside the game folder (Open saves folder, next to the app), so updating never touches them
+- Brought up to date with Genemod (December 6, 2026): a crash fix for loading a Clan, and some braided, sokoke, ghosted and grizzled coats look a little lighter
+
 <strong>Lifegen Genetics v1.3.9</strong>
 
 Fixes:

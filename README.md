@@ -10,13 +10,43 @@ I ask that if you make a fork or a version of this mod built off of my code, you
 
 Versions downloaded before October 27, 2026 don't have run.command, so Mac players should download the latest version.
 
-Lifegen Genetics runs from its source code, so there's no app to install. Instead you install **uv**. After that, starting the game is a double-click (or one command on Linux).
+On Windows you can download Lifegen Genetics as an app. On Mac and Linux (or if the app doesn't work on your PC), it runs from its source code: you install **uv**, and after that, starting the game is a double-click (or one command on Linux).
 
-You need an internet connection the first time you start the game: uv downloads the right version of Python and everything the game needs.
+Jump to: [Windows, the easy way](#windows-the-easy-way-no-setup) | [Windows (run.bat)](#windows) | [Mac](#mac) | [Linux](#linux) | [Updating](#updating-to-a-new-version) | [Problems](#if-something-goes-wrong)
 
-> **Important:** your Clans are saved in the **saves** folder inside the game folder. **Every time you download a new version, copy your saves folder into the new game folder**, or your Clans won't be there. See [Updating](#updating-to-a-new-version). The game tells you on the start screen when a new version is out.
+---
 
-Jump to: [Windows](#windows) | [Mac](#mac) | [Linux](#linux) | [Updating](#updating-to-a-new-version) | [Problems](#if-something-goes-wrong)
+### Windows: the easy way (no setup)
+
+1. [Download the newest version](https://github.com/Tropicaluwu/Lifegen-Genetics-dev/releases/latest/download/LifeGenGenetics_Win64.zip).
+2. Find the zip in your Downloads, right-click it and choose **Extract All**. Put the **LifeGenGenetics** folder somewhere easy to find, like your Documents (not in Program Files).
+3. Open the **LifeGenGenetics** folder and double-click **LifeGenGenetics** (the one with the cat icon).
+4. If Windows says **"Windows protected your PC"**, click **More info**, then **Run anyway**. Lifegen Genetics isn't signed, so Windows doesn't know it yet.
+
+**Updating:** when a new version is out, the game shows **Update Available!** on the start screen. Click it, then click **update now**. That's all: the game downloads the update and restarts, and your Clans are still there.
+
+**Where are my Clans?** In the **LifeGenGenetics** folder, double-click **Open saves folder**. A window opens with your Clans in it. They aren't inside the game folder, so updating or deleting the game never touches them.
+
+If Windows blocks the app completely (Smart App Control), use [run.bat](#windows) instead.
+
+#### I already have Clans from run.bat. How do I bring them along?
+
+You only do this **one time**. It copies your Clans, so your old game keeps them too. Best to do it before you make new Clans in the app.
+
+1. Close the game if it's open.
+2. Open your **old** game folder (the one with **run.bat** in it). Open the folder named **saves**. Leave this window open.
+3. Open your **new** LifeGenGenetics folder and double-click **Open saves folder**. A second window opens.
+4. Click inside the **first** window (your old Clans). Press **Ctrl + A** to select everything, then **Ctrl + C** to copy it.
+5. Click inside the **second** window. Press **Ctrl + V** to paste. If Windows asks, choose **Replace the files in the destination**.
+6. Start Lifegen Genetics. Your Clans are there!
+
+Keep your old game folder until you've seen your Clans in the new one.
+
+---
+
+You need an internet connection the first time you start the game with any of the ways below: uv downloads the right version of Python and everything the game needs.
+
+> **Important (run.bat, Mac and Linux only):** your Clans are saved in the **saves** folder inside the game folder. **Every time you download a new version, copy your saves folder into the new game folder**, or your Clans won't be there. See [Updating](#updating-to-a-new-version). The game tells you on the start screen when a new version is out.
 
 ---
 
@@ -180,6 +210,10 @@ If it's still blocked and the error mentions `Python312\Lib\site-packages`, Wind
 
 ---
 
+## What's new in v1.4
+
+**A Windows app**, with an update button: see [Windows, the easy way](#windows-the-easy-way-no-setup). Nothing else changes, and run.bat, Mac and Linux work as before.
+
 ## What's new in v1.3
 
 Lifegen Genetics is brought up to date with the newest Clangen and Genemod (November 27, 2026), and from now on every update keeps it that way. **There are no more dev builds:** this stable version gets all the new things and fixes, so if you played the dev version, download this one.
@@ -221,7 +255,7 @@ This is an unofficial combination made for fun. **Please don't take bug reports 
 - Everything from Lifegen: playing as your own cat, talking, patrols, the Dark Forest, shunning, affairs and the rest
 - Genemod's genetics: coat color, patterns, white spotting, eyes, fur types, ear and tail traits, genetic conditions and offspring prediction
 - Genemod's multi clan mode (optional, picked when you make a new clan)
-- Built on the development versions of Clangen, Lifegen and Genemod (updated November 27, 2026)
+- Built on the development versions of Clangen, Lifegen and Genemod (updated December 6, 2026)
 - Fixes for crashes that came from putting the two mods together
 
 See [changelog.txt](changelog.txt) for the full list.
