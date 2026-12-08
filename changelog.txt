@@ -1,3 +1,10 @@
+<strong>Lifegen Genetics v1.4.1</strong>
+
+Fixes:
+- Some patrols showed r_c or s_c instead of a cat's name (Clangen typos)
+- In a new Clan, the player's cat could flirt with their own littermates until the game was restarted (a player report)
+- With litters that can have several sires, the affair birth event could name a partner who fathered none of the kits (a player report)
+
 <strong>Lifegen Genetics v1.4.0</strong>
 
 New:

@@ -210,6 +210,15 @@ def handle_two_moon_pregnant(cat: Cat, clan):
 
     kits = get_kits(kits_amount, pregnant_cat, other_cat if not surrogate or pregnant_cat in surrogate else surrogate, clan, backkit=backkit, affair_parents=(affair_partners+[pregnant_cat] if affair_partners else [])+other_cat_had_affair, surrogate=surrogate, adoptive_parents=adoptive_parents)
     kits_amount = len(kits)
+    # LGG: with several possible sires, the event named a random affair partner, who might not have fathered any of
+    # the kits (a player report). Only the partners who did count now; none of them --> the mate's litter after all
+    if affair_partners:
+        sires = {p for k in kits for p in (k.parent1, k.parent2, getattr(k, "parent3", None)) if p}
+        not_sires = [c for c in affair_partners if c.ID not in sires]
+        affair_partners = [c for c in affair_partners if c.ID in sires]
+        random_affair = choice(affair_partners) if affair_partners else None
+        if other_cat and not_sires and [c for c in other_cat if c not in not_sires]:
+            other_cat = [c for c in other_cat if c not in not_sires]
     for kit in kits:
         if fever_coat:
             kit.pelt.fevercoat = True

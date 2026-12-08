@@ -2018,6 +2018,11 @@ def generate_birth_event():
                 c.adoptive_parents = adoptive_parents
             c.create_inheritance_new_cat()
             init_all_relationships(c)
+        # LGG: the family checks (flirting, mates) read inheritance_db, which only learned the new parents on the
+        # next load, so your cat could flirt with their own littermates until then (a player report)
+        from scripts.cat_relations.inheritance2 import inheritance_db
+
+        inheritance_db.load_inheritances(Cat)
 
     def handle_birth_event(birth_type, parent1, parent2, adoptive_parents, siblings):
         global b_txt
