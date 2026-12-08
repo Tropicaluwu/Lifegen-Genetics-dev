@@ -34,15 +34,24 @@ def create_ceremony(
 
     clan = main_cat.status.fetch_clan_object(game.clan)
 
-    chosen_ceremony, involved_cats = get_valid_event(
-        primary_cat=main_cat,
-        involved_cats=involved_cats,
-        interactable_cats=Cat.all_cats_list,
-        possible_events=possible_events,
-        clan=clan,
-        frequency_active=False,
-        ensured_id=get_config("event_generation.debug_ensure_ceremony_id"),
-    )
+    # LGG: with no leader and no deputy, try first the ceremonies with a line that doesn't name the leader
+    no_lead = getattr(clan, "leader", None) is None and getattr(clan, "deputy", None) is None
+    event_lists = [possible_events]
+    if no_lead:
+        event_lists.insert(0, [e for e in possible_events if any("lead_name" not in s for s in e.strings)])
+    base_cats = dict(involved_cats)
+    for events_to_try in event_lists:
+        chosen_ceremony, involved_cats = get_valid_event(
+            primary_cat=main_cat,
+            involved_cats=dict(base_cats),
+            interactable_cats=Cat.all_cats_list,
+            possible_events=events_to_try,
+            clan=clan,
+            frequency_active=False,
+            ensured_id=get_config("event_generation.debug_ensure_ceremony_id"),
+        )
+        if chosen_ceremony:
+            break
 
     # LG: don't crash if no ceremony fits
     if not chosen_ceremony:

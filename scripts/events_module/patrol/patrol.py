@@ -97,6 +97,36 @@ def get_patrol_temperament(patrol_cats: list, patrol_leader=None) -> tuple[str, 
     )
 
 
+# LGG: the player's patrols about the Clan's kits, and how many kits they need
+PATROLS_NEEDING_KITS = {
+    "lifegen_app13": 2,
+    "lg_elder_shunned_J1": 1,
+    "life_elder_R2": 1,
+    "lifegen_kit4": 2,
+    "lifegen_kit10": 2,
+    "lifegen_kit14": 1,
+    "lifegen_kit18": 2,
+    "life_med_og4": 1,
+    "life_med_Guy1": 1,
+    "life_Med_Guy2": 1,
+    "life_medapp_og3": 1,
+    "life_queen_og1": 1,
+    "life_queen_og2": 1,
+    "life_queen_og3": 1,
+    "life_queen_R1": 2,
+    "life_queen_R2": 1,
+    "life_queen_R4": 1,
+    "life_queen_R5": 1,
+    "life_queen_R6": 1,
+    "lg_queen_shunned_J1": 1,
+    "life_qapp_og2": 1,
+    "life_qapp_og3": 2,
+    "life_qapp_R2": 1,
+    "lg_queenapp_shunned_J1": 1,
+    "life_warrior_og9": 1,
+}
+
+
 class Patrol:
     used_patrols = {"romance": [], "normal": []}
 
@@ -623,6 +653,14 @@ class Patrol:
         category = switch_get_value(Switch.patrol_category)
         is_shunned = your_cat.status.is_shunned()
 
+        # LGG: patrols about the Clan's kits need kits in the Clan, not counting your cat (a player
+        # report). The ones that pick a kit as r_c already check that
+        need = PATROLS_NEEDING_KITS.get(patrol.event_id)
+        if need and len([c for c in Cat.all_cats_list
+                         if c is not your_cat and c.status.alive_in_player_clan
+                         and c.status.rank in (CatRank.KITTEN, CatRank.NEWBORN)]) < need:
+            return False
+
         if category == "lifegen":
             afterlife_tags = {
                 "sc_lifegen": CatGroup.STARCLAN,
@@ -776,6 +814,15 @@ class Patrol:
                 o
                 for o in fail_outcomes
                 if not any("med_name" in text for text in o.strings)
+            ] or fail_outcomes
+        # LGG: the same for dep_name, so a leader's patrol doesn't name the leader as their own deputy
+        deputy = game.clan.deputy if game.clan else None
+        if not deputy or deputy.dead or not deputy.status.alive_in_player_clan:
+            success_outcomes = [
+                o for o in success_outcomes if not any("dep_name" in text for text in o.strings)
+            ] or success_outcomes
+            fail_outcomes = [
+                o for o in fail_outcomes if not any("dep_name" in text for text in o.strings)
             ] or fail_outcomes
 
         debug_outcome = None

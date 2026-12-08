@@ -309,6 +309,7 @@
     {
         "event_id": "med_app_faithful0",
         "involved_cats": {
+            "r_c0": {},
             "m_c": {
                 "stat": {
                     "trait": [
@@ -325,6 +326,7 @@
     {
         "event_id": "med_app_wise0",
         "involved_cats": {
+            "r_c0": {},
             "m_c": {
                 "stat": {
                     "trait": [
@@ -390,6 +392,7 @@
     {
         "event_id": "med_app_loving0",
         "involved_cats": {
+            "r_c0": {},
             "m_c": {
                 "stat": {
                     "trait": [

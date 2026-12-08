@@ -76,7 +76,13 @@ def execute_outcome(
     create_needed_cats(event, event_involved_cats, clan, other_clan)
 
     rel_results = {}
-    chosen_string = choice(event.strings)
+    # LGG: skip lines that name a leader or deputy the Clan doesn't have, if another line fits
+    strings = [
+        s for s in event.strings
+        if not ("lead_name" in s and not (getattr(clan, "leader", None) or getattr(clan, "deputy", None)))
+        and not ("dep_name" in s and not (getattr(clan, "deputy", None) or getattr(clan, "leader", None)))
+    ]
+    chosen_string = choice(strings or event.strings)
 
     if not chosen_poi and event.poi:
         # LG: the clan's own points of interest too (kept by group ID), without them a ceremony

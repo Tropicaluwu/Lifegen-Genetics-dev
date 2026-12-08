@@ -1,3 +1,14 @@
+<strong>Lifegen Genetics v1.4.3</strong>
+
+Fixes:
+- The player's cat could stand in for the missing leader at their own apprentice ceremony (a player report)
+- With no leader, the player's cat's warrior, healer, mediator and queen ceremonies are led by the deputy with the right pronouns
+- Patrols for the player's cat about the Clan's kits (watching the nursery, a kit going missing...) no longer come up when the Clan has no kits (a player report)
+- A Clangen line about a cat's curved back could show r_c, and three healer apprentice ceremony lines could show r_c0
+- Some war events could crash the moon skip in single Clan mode
+- Two leader patrol lines for the player's cat could show d_n, and a Clangen border patrol line could show s_c0
+- With no leader and no deputy, a cat's ceremony could show lead_name
+
 <strong>Lifegen Genetics v1.4.2</strong>
 
 Fixes:

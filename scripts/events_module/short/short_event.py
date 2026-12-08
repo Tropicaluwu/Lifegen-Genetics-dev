@@ -879,6 +879,9 @@ class ShortEvent:
             for abbr in block["cats"]:
                 if "n_c" in abbr:
                     index = int(abbr.replace("n_c:", ""))
+                    # LGG: war events only make their other Clan cat in multi clan mode
+                    if index >= len(self.new_cats):
+                        continue
                     for new_cat in self.new_cats[index]:
                         if new_cat.dead:
                             death_history = history_text_adjust(
@@ -937,6 +940,8 @@ class ShortEvent:
                 # NEW CATS
                 elif "n_c" in abbr:
                     index = int(abbr.replace("n_c:", ""))
+                    if index >= len(self.new_cats):
+                        continue
                     for new_cat in self.new_cats[index]:
                         if self.give_injury_to_cat(new_cat, possible_injuries, potential_scars):
                             self.handle_injury_history(new_cat, abbr, injury)

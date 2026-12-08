@@ -2400,7 +2400,9 @@ def generate_app_ceremony():
                 no_medcat = True
 
             add_on_lead = ""
-            if len(game.clan.clan_cats) == 1:
+            # LGG: clan_cats keeps the dead too, count the living
+            if not [c for c in Cat.all_cats_list
+                    if c is not game.clan.your_cat and c.status.alive_in_player_clan]:
                 add_on_lead = " no one"
             elif no_leader and no_deputy and no_medcat:
                 add_on_lead = " no leader no deputy no med"
@@ -2428,19 +2430,17 @@ def generate_app_ceremony():
                 r"(?<!\/)d_n(?!\/)", str(game.clan.deputy.name), ceremony_txt
             )
             cat_dict["d_n"] = game.clan.deputy
-        if (
-            len(
-                find_alive_cats_with_rank(
-                    Cat, CatRank.MEDICINE_APPRENTICE, CatRank.MEDICINE_CAT
-                )
+        # LGG: the ranks went in without a list, so "apprentice" matched as part of "medicine cat
+        # apprentice" and your new apprentice could stand in for the leader at their own ceremony
+        meds = [
+            c
+            for c in find_alive_cats_with_rank(
+                Cat, [CatRank.MEDICINE_APPRENTICE, CatRank.MEDICINE_CAT]
             )
-            > 0
-        ):
-            random_med = random.choice(
-                find_alive_cats_with_rank(
-                    Cat, CatRank.MEDICINE_APPRENTICE, CatRank.MEDICINE_CAT
-                )
-            )
+            if c is not game.clan.your_cat
+        ]
+        if meds:
+            random_med = random.choice(meds)
             ceremony_txt = re.sub(
                 r"(?<!\/)r_m(?!\/)", str(random_med.name), ceremony_txt
             )
@@ -2535,7 +2535,8 @@ def generate_ceremony():
         ceremony_txt = re.sub(
             r"(?<!\/)l_n(?!\/)", str(game.clan.deputy.name), ceremony_txt
         )
-        cat_dict["d_n"] = game.clan.deputy
+        # LGG: the deputy stands in as l_n, so the l_n pronoun tags need them under l_n
+        cat_dict["l_n"] = game.clan.deputy
 
     random_honor = None
 
