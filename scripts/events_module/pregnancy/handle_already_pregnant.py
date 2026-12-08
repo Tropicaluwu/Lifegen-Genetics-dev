@@ -553,7 +553,13 @@ def _handle_main_birth_event(
         while random_choice.ID == cat.ID:
             random_choice = choice(other_cat)
         if random_choice in surrogate:
-            random_choice = Cat.fetch_cat(choice(cat.mate))
+            # LGG: a mother with no mates crashed here (choice from an empty list)
+            others = [Cat.fetch_cat(m) for m in cat.mate] or [
+                c for c in other_cat if c not in surrogate and c.ID != cat.ID
+            ]
+            others = [c for c in others if c]
+            if others:
+                random_choice = choice(others)
         for x in other_cat:
             if x.dead and x not in surrogate:
                 dead_mate = True

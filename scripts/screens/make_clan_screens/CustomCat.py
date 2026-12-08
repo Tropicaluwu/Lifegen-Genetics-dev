@@ -1916,6 +1916,12 @@ class CustomCatScreen(MakeClanScreenBase):
             chimera.GeneSort()
             chimera.PolyEval()
             cat.chimerapheno = chimera
+        # LGG: the white genes for hand-picked patches go in before the eyes are worked out, since
+        # blue eyes need them (a player report: blue eyes wouldn't stick on a cat whose white was picked)
+        if self.white_picks is not None and "W" not in genes.white:
+            genes.white, grade = gene_menus.white_genes_for(self.white_picks)
+            if grade:
+                genes.whitegrade = grade
         # Genemod picks some details by chance; a fixed seed keeps them still between clicks
         state = random.getstate()
         random.seed(self.gene_seed)

@@ -37,6 +37,8 @@ class ChangelogWindow(GameWindow):
         self.changelog_text = UITextBox(
             file_cont,
             ui_scale(pygame.Rect((10, 65), (480, 325))),
+            # LGG: shown as written, the changelog's tag names (like lead_name) aren't filled in
+            text_kwargs={"translate": False},
             object_id="#text_box_30",
             # line_spacing=0.95,
             starting_height=2,

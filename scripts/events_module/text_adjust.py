@@ -476,33 +476,35 @@ def event_text_adjust(
         replace_dict["mur_c"] = (str(victim_cat.name), get_pronouns(victim_cat))
 
     # lead_name
-    if "lead_name" in text:
-        leader = Cat.fetch_cat(clan.leader if clan else game.clan.leader)
+    # LGG: no Clan loaded (like the start screen's changelog window) leaves these as they are
+    the_clan = clan or game.clan
+    if "lead_name" in text and the_clan:
+        leader = Cat.fetch_cat(the_clan.leader)
         # no leader right now: the deputy stands in (events that need one are skipped where they're picked)
         if leader is None:
-            leader = Cat.fetch_cat(clan.deputy if clan else game.clan.deputy)
+            leader = Cat.fetch_cat(the_clan.deputy)
         if leader is not None:
             replace_dict["lead_name"] = (str(leader.name), choice(leader.pronouns))
 
     # dep_name
-    if "dep_name" in text:
-        deputy = Cat.fetch_cat(clan.deputy if clan else game.clan.deputy)
+    if "dep_name" in text and the_clan:
+        deputy = Cat.fetch_cat(the_clan.deputy)
         # no deputy right now: the leader stands in
         if deputy is None:
-            deputy = Cat.fetch_cat(clan.leader if clan else game.clan.leader)
+            deputy = Cat.fetch_cat(the_clan.leader)
         if deputy is not None:
             replace_dict["dep_name"] = (str(deputy.name), choice(deputy.pronouns))
 
     # med_name
-    if "med_name" in text:
+    if "med_name" in text and the_clan:
         try:
             med = choice(
                 find_alive_cats_with_rank(
-                    Cat, [CatRank.MEDICINE_CAT, CatRank.MEDICINE_APPRENTICE], working=True, clan=clan.group_ID)
+                    Cat, [CatRank.MEDICINE_CAT, CatRank.MEDICINE_APPRENTICE], working=True, clan=the_clan.group_ID)
             )
         except:
             med = choice(
-                find_alive_cats_with_rank(Cat, [CatRank.MEDICINE_CAT], clan=clan.group_ID)
+                find_alive_cats_with_rank(Cat, [CatRank.MEDICINE_CAT], clan=the_clan.group_ID)
             )
         replace_dict["med_name"] = (str(med.name), choice(med.pronouns))
 
