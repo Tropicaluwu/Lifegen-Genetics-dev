@@ -546,7 +546,15 @@ class Phenotype(Genotype):
         withword = " with " + withword + eyes.lower()
 
         if gender:
-            sexstring = i18n.t("general." + gender)
+            # LGG: genders can be typed in (Change Gender). One that's also a rank word with singular/plural
+            # forms ("kit", "elder") crashed Allegiances, and one with no translation showed "general.<gender>";
+            # those show as typed now (a player report)
+            try:
+                sexstring = i18n.t("general." + gender)
+            except TypeError:
+                sexstring = gender
+            if not isinstance(sexstring, str) or sexstring.startswith("general."):
+                sexstring = gender
         elif 'tom' in self.sex and 'Y' in self.sexgene:
             sexstring = "male"
         elif 'molly' in self.sex and 'Y' not in self.sexgene:

@@ -136,7 +136,11 @@
     {
         "event_id": "queen_0",
         "involved_cats": {
-            "m_c": {}
+            "m_c": {
+                "past_status": [
+                    "queen apprentice"
+                ]
+            }
         },
         "strings": [
             "(old_name) has shown great devotion to the Clan by guiding the next generation. {PRONOUN/m_c/subject/CAP} {VERB/m_c/are/is} given the title of queen, and the Clan cherishes {PRONOUN/m_c/poss} new role.",
@@ -180,6 +184,9 @@
         ],
         "involved_cats": {
             "m_c": {
+                "past_status": [
+                    "queen apprentice"
+                ],
                 "current_exp": [
                     "untrained",
                     "learning"
@@ -196,7 +203,11 @@
             "clan:leader"
         ],
         "involved_cats": {
-            "m_c": {}
+            "m_c": {
+                "past_status": [
+                    "queen apprentice"
+                ]
+            }
         },
         "strings": [
             "Having shown unwavering love for the Clan's kits, (old_name) is embraced by lead_name as m_c, a symbol of life and hope for the Clan."

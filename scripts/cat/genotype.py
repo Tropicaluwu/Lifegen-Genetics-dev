@@ -1311,14 +1311,29 @@ class Genotype:
                     self.body_value = randint(self.body_indexes[i-1], self.body_indexes[i]-1)
     
     def VerifyHeight(self):
+        # LGG: undoes exactly what PolyEval does to the shoulder height. It checked 'Y' in sexgene[0] (only
+        # the first copy, so a tom's x1.075 was never undone and a massive tom became giant, a player report),
+        # skipped the x0.9 for single-X cats, and used x1.1 for toms in the two clamps below
         height = self.shoulder_height
         if self.growth_pattern == "runt":
             height /= 0.85
         if self.munch[0] == 'Mk':
             height *= 1.5
-        if 'Y' in self.sexgene[0]:
+        if 'Y' in self.sexgene:
             height /= 1.075
+        elif len(self.sexgene) == 1:
+            height /= 0.9
         height = round(height, 2)
+
+        # the size the height value already says, kept when the height is in it or a hair past its edge
+        # (rounding to 2 decimals after the factors above can push it just over), or when a runt's height
+        # was raised to the 5 floor (it can't be worked back from then)
+        lows = [0, 5.00, 6.00, 7.50, 8.99, 11.00, 12.49, 13.49, 14.49, 15.00]
+        current = next((n for n in range(10) if self.height_value <= self.height_indexes[n]), 9)
+        low = lows[current] - 0.05 if current > 0 else float("-inf")
+        high = lows[current + 1] + 0.05 if current < 9 else float("inf")
+        if low <= height <= high or (self.growth_pattern == "runt" and self.shoulder_height <= 5):
+            return
 
         if height <= 5.00:
             self.shoulder_height = 5.00
@@ -1326,7 +1341,9 @@ class Genotype:
             if self.munch[0] == 'Mk':
                 self.shoulder_height /= 1.5
             if 'Y' in self.sexgene:
-                self.shoulder_height *= 1.1
+                self.shoulder_height *= 1.075
+            elif len(self.sexgene) == 1:
+                self.shoulder_height *= 0.9
             self.shoulder_height = round(self.shoulder_height, 2)
 
             if self.height_value >= self.height_indexes[0]:
@@ -1340,9 +1357,11 @@ class Genotype:
             if self.munch[0] == 'Mk':
                 self.shoulder_height /= 1.5
             if 'Y' in self.sexgene:
-                self.shoulder_height *= 1.1
+                self.shoulder_height *= 1.075
+            elif len(self.sexgene) == 1:
+                self.shoulder_height *= 0.9
             self.shoulder_height = round(self.shoulder_height, 2)
-            
+
             if self.height_value < self.height_indexes[8]:
                 self.height_value = randint(self.height_indexes[8], self.height_indexes[9]-1)
             return

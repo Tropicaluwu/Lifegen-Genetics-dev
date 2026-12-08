@@ -1214,7 +1214,7 @@ class Cat:
             text = f"{self.name} can no longer be trusted with cross-Clan relations and has forfeit the role of a mediator apprentice."
 
         elif self.status.rank == CatRank.MEDICINE_APPRENTICE:
-            self.rank_change(CatRank.MEDICINE_APPRENTICE)
+            self.rank_change(CatRank.APPRENTICE)
             text = f"{self.name} can no longer be trusted around dangerous herbs and has forfeit the role of a healer apprentice."
 
         elif self.status.rank == CatRank.QUEEN:

@@ -1,3 +1,12 @@
+<strong>Lifegen Genetics v1.4.2</strong>
+
+Fixes:
+- The allegiances screen could crash after a cat's gender was edited (a player report)
+- Body genes: picking Massive picked Giant, and some cats' sizes could change after reloading (a player report)
+- An elder who became a queen could get a graduating apprentice's ceremony line (a player report)
+- Cats who had just died could come back to life in the Clan when their rank was changed that moon, like founders showing up out of nowhere (a player report, a Clangen bug)
+- A shunned healer apprentice stayed a healer apprentice instead of becoming a regular apprentice (a Lifegen bug)
+
 <strong>Lifegen Genetics v1.4.1</strong>
 
 Fixes:
