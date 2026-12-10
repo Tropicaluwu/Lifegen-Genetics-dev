@@ -3117,7 +3117,12 @@ def one_moon_outside_cat(cat):
 
     # CHECK CONDITIONS
     if cat.temporary_conditions:
+        events_before = len(game.cur_events_list)
         handle_temporary_conditions(cat)
+        # LGG: an outsider getting better (like a loner healing after a litter) isn't news for the
+        # Clan (a player report). Their death still shows, and so does anything about the player's cat
+        if cat.status.is_outsider and not cat.dead and cat is not game.clan.your_cat:
+            del game.cur_events_list[events_before:]
 
     if not cat.dead:
         outsider_events.killing_outsiders(cat, clan)

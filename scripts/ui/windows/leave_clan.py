@@ -141,6 +141,13 @@ class LeaveClanWindow(GameWindow):
                     self.the_cat.assign_thought()
                 else:
                     # this cat is joining the player clan
+                    # another Clan's leader or deputy starts over as a warrior here too, not a second
+                    # deputy (player report)
+                    if (
+                        self.the_cat.status.group_ID != game.clan.group_ID
+                        and self.the_cat.status.rank in (CatRank.DEPUTY, CatRank.LEADER)
+                    ):
+                        self.the_cat.rank_change(CatRank.WARRIOR, resort=True)
                     add_to_clan(self.the_cat, game.clan.group_ID)
                     add_dependents_to_clan(self.the_cat, game.clan.group_ID)
                 # ---

@@ -255,7 +255,7 @@ This is an unofficial combination made for fun. **Please don't take bug reports 
 - Everything from Lifegen: playing as your own cat, talking, patrols, the Dark Forest, shunning, affairs and the rest
 - Genemod's genetics: coat color, patterns, white spotting, eyes, fur types, ear and tail traits, genetic conditions and offspring prediction
 - Genemod's multi clan mode (optional, picked when you make a new clan)
-- Built on the development versions of Clangen, Lifegen and Genemod (updated December 6, 2026)
+- Built on the development versions of Clangen, Lifegen and Genemod (updated December 9, 2026)
 - Fixes for crashes that came from putting the two mods together
 
 See [changelog.txt](changelog.txt) for the full list.

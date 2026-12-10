@@ -625,26 +625,28 @@ class Name:
                 "silver shaded": ["WHITE"]
             }
 
-            namer = Namer([], [], self.moons, self.cat)
-            params = namer.parse_chimera() if self.chimpheno else namer.get_categories(self.phenotype)
+            colours = []
+            if self.phenotype:  # a nameless cat (Name() with no cat) has no looks to name it after
+                namer = Namer([], [], self.moons, self.cat)
+                params = namer.parse_chimera() if self.chimpheno else namer.get_categories(self.phenotype)
 
-            colours = colour_mappings[params[0]]
-            if params[2]['type'] == 'silver' and params[0] not in ['ginger', 'cream']:
-                colours += ['PALEGREY', "SILVER", "CHINCHILLA"]
-            if params[2]['type'] == 'dark' and params[0] == "black":
-                colours.append('GHOST')
-            if params[2]['type'] == 'golden' and params[0] not in ['ginger', 'cream']:
-                colours.append('GOLDEN')
-                if params[0] in ["black", "chocolate"]:
-                    colours.append("SUNSHINE")  # LG: was colour, crashed naming golden black/chocolate cats
-            if self.phenotype.ruftype == 'rufoused' and params[0] == 'ginger':
-                colours.append('DARKGINGER')
-            if self.phenotype.ruftype == 'low' and params[0] == 'ginger':
-                colours.append('PALEGINGER')
-            if params[2]['pattern'] != '' and params[2]['type'] == 'regular' and params[0] == "black":
-                colours.append('BROWN')
-                colours.append('DARKBROWN')
-            colours = [c for c in colours if c in self.names_dict["colour_suffixes"]]
+                colours = colour_mappings[params[0]]
+                if params[2]['type'] == 'silver' and params[0] not in ['ginger', 'cream']:
+                    colours += ['PALEGREY', "SILVER", "CHINCHILLA"]
+                if params[2]['type'] == 'dark' and params[0] == "black":
+                    colours.append('GHOST')
+                if params[2]['type'] == 'golden' and params[0] not in ['ginger', 'cream']:
+                    colours.append('GOLDEN')
+                    if params[0] in ["black", "chocolate"]:
+                        colours.append("SUNSHINE")  # LG: was colour, crashed naming golden black/chocolate cats
+                if self.phenotype.ruftype == 'rufoused' and params[0] == 'ginger':
+                    colours.append('DARKGINGER')
+                if self.phenotype.ruftype == 'low' and params[0] == 'ginger':
+                    colours.append('PALEGINGER')
+                if params[2]['pattern'] != '' and params[2]['type'] == 'regular' and params[0] == "black":
+                    colours.append('BROWN')
+                    colours.append('DARKBROWN')
+                colours = [c for c in colours if c in self.names_dict["colour_suffixes"]]
             if self.phenotype:
                 if (self.phenotype.white[1] not in ['ws', 'wt'] or self.phenotype.whitegrade < 4):
                     if self.phenotype.tabby != "":

@@ -43,6 +43,14 @@ def pick_carrier(cat, partners):
     return choice([cat] + partners)
 
 
+def _kit_season() -> bool:
+    # the season cards say leafbare and leaffall, the seasons are Leaf-bare and Leaf-fall
+    def plain(season):
+        return str(season).casefold().replace("-", "").replace(" ", "")
+
+    return plain(game.clan.current_season) in {plain(s) for s in get_config("pregnancy.kit_seasons")}
+
+
 def handle_having_kits(cat: Cat, clan):
     """
     Handles existing pregnancies and creates new pregnancies. If cats cannot get pregnant, this might have them adopt or
@@ -61,7 +69,7 @@ def handle_having_kits(cat: Cat, clan):
             handle_two_moon_pregnant(cat, clan)
             return
 
-    if cat.status.is_outsider or get_clan_setting("no_litters") or (game.clan.clancount == "singleclan" and cat.status.is_other_clancat) or not cat.can_work():
+    if cat.status.is_outsider or get_clan_setting("no_litters") or not _kit_season() or (game.clan.clancount == "singleclan" and cat.status.is_other_clancat) or not cat.can_work():
         return
 
     # Handle birth cooldown outside the check_if_can_have_kits function, so it only happens once

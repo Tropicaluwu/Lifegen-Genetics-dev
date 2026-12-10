@@ -6,6 +6,7 @@ import pygame
 import pygame_gui
 from pygame_gui.core import ObjectID
 
+from scripts.clan_package.get_clan_cats import get_alive_clan_queens
 from scripts.cat.cats import Cat
 from scripts.events_module.patrol.patrol import Patrol, get_patrol_temperament
 from scripts.game_structure import game
@@ -1401,6 +1402,11 @@ class PatrolScreen(Screens):
             game.clan.your_cat = choice(Cat.all_cats_list)
             print("Chose " + str(game.clan.your_cat.name))
 
+        # Genemod: cats nursing kits stay off patrols unless allow_queen_patrols is on
+        queens_dict = get_alive_clan_queens(
+            Cat.all_cats_list, (self.current_clan or game.clan).group_ID
+        )[0]
+
         # ASSIGN TO ABLE CATS
         if switch_get_value(Switch.patrol_category) == "clangen":
             # LG: your own Clan's patrols also include outsiders who travel with your cat
@@ -1420,6 +1426,7 @@ class PatrolScreen(Screens):
                     and in_patrol_group
                     and the_cat not in self.current_patrol
                     and the_cat.can_work()
+                    and (get_clan_setting("allow_queen_patrols") or the_cat.ID not in queens_dict)
                 ):
                     if (
                         the_cat.status.rank == CatRank.NEWBORN

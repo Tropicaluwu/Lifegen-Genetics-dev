@@ -429,6 +429,11 @@ def event_text_adjust(
             list_type, amount=randint(1, 3), sense_groups=senses, clan=clan
         )
         text = text.replace(list_type, str(sign_list))
+        if not cat_tag:
+            # many lines say prophecy_list instead of prophecy_list/p_l: use the line's own cat
+            cat_tag = next((t for t in ("p_l", "m_c", "r_c") if t in text and (t in involved_cat_dict or (t == "m_c" and main_cat))), None)
+            if not cat_tag and main_cat:
+                cat_tag = "m_c"
         if cat_tag:
             text = text.replace("cat_tag", cat_tag)
 

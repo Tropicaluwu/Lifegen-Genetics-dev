@@ -427,7 +427,20 @@ class ClanScreen(Screens):
             first_choices[x].extend(first_choices[x])
 
         viewing_other_clan = game.selected_clan and game.selected_clan is not game.clan
-        for x in (list(Cat.all_cats) if viewing_other_clan else game.clan.clan_cats):
+        order = list(Cat.all_cats) if viewing_other_clan else list(game.clan.clan_cats)
+        # placing stops when the camp is full, and the roster puts the newest cats (kits) last, so a big
+        # Clan never showed its kits. The player's cat and the high ranks go first, then everyone shuffled
+        random.shuffle(order)
+
+        def _first(cat_id):
+            cat = Cat.all_cats.get(cat_id)
+            if not cat:
+                return 1
+            return 0 if cat is game.clan.your_cat or cat.status.is_leader or cat.status.rank in (
+                CatRank.DEPUTY, CatRank.MEDICINE_CAT) else 1
+
+        order.sort(key=_first)
+        for x in order:
             if x not in Cat.all_cats:
                 # a cat that was removed but left on the roster, don't crash over it
                 continue

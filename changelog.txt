@@ -1,3 +1,16 @@
+<strong>Lifegen Genetics v1.4.5</strong>
+
+New:
+- Brought up to date with Genemod (December 8, 2026): Cruel Season cards that only allow kits in some seasons (Newleaf Kits, Greenleaf Kits, Leaf-fall Kits, Leaf-bare Kits, Anestrus), cats nursing kits stay off patrols unless queen patrols are allowed, older cats have big litters less often, and Survival Of The Fittest is now called Earn Your Keep
+
+Fixes:
+- Loners, rogues and kittypets getting better (like healing after a litter) showed up in the Clan's moon events (a player report)
+- Moving another Clan's deputy or leader into the player's Clan kept their rank, so the Clan had two deputies or leaders. They start over as a warrior now, like when joining any other Clan (a player report)
+- Other Clans' healers at the Moonplace crashed the game when the Clan's modded suffixes were off (a player report)
+- Visions, dreams and signs in some patrols, thoughts and events could show a broken pronoun tag instead of the cat's pronoun (a player report, a Clangen bug)
+- In a big Clan the camp filled up before the kits were placed, so no kits showed in camp. The player's cat and the high ranks still always show, and everyone else gets a fair turn (a player report)
+- The five season kit cards (new from Genemod) never matched the game's season names, so a Clan with one of them could never have kits
+
 <strong>Lifegen Genetics v1.4.4</strong>
 
 Fixes:
