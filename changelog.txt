@@ -1,3 +1,10 @@
+<strong>Lifegen Genetics v1.4.6</strong>
+
+Fixes:
+- The game closed at the first save after a new Clan's first moon skip, when the player's cat was born to two adoptive parents (a player report, a Lifegen bug)
+- A new Clan's cats all had the same founder backstory again; they get the varied ones back (spies, prophecies, former kittypets...), and an established Clan's cats are mostly Clanborn (a player report)
+- In single Clan mode, switching to another Clan's dead cat and reviving it moved the player into that Clan. Other Clans' dead cats can't be picked anymore (a player report)
+
 <strong>Lifegen Genetics v1.4.5</strong>
 
 New:

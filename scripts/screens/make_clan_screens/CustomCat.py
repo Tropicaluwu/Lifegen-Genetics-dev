@@ -572,35 +572,34 @@ class CustomCatScreen(MakeClanScreenBase):
 
         # customizing starts from the cat picked on the previous screen (its exact
         # genes, see start_from_cat), or from a plain black cat
-        if True:
-            pelt2 = LegacyPelt(
-                name="SingleColour",
-                length="short",
-                colour="BLACK",
-                white_patches=None,
-                eye_color="BLUE",
-                eye_colour2=None,
-                tortie_base=None,
-                tortie_colour=None,
-                tortie_marking=None,
-                tortie_pattern=None,
-                vitiligo=None,
-                points=None,
-                accessory=[],
-                inventory=[],
-                paralyzed=False,
-                scars=[],
-                tint="none",
-                skin="PINK",
-                white_patches_tint="none",
-                kitten_sprite=self.kitten_sprite,
-                adol_sprite=self.adolescent_pose,
-                adult_sprite=self.adult_pose,
-                senior_sprite=self.elder_pose,
-                para_adult_sprite= "para_adult_short0",
-                reverse=False,
-            )
-            # CHECKCUSTOM make it an empty pelt
+        pelt2 = LegacyPelt(
+            name="SingleColour",
+            length="short",
+            colour="BLACK",
+            white_patches=None,
+            eye_color="BLUE",
+            eye_colour2=None,
+            tortie_base=None,
+            tortie_colour=None,
+            tortie_marking=None,
+            tortie_pattern=None,
+            vitiligo=None,
+            points=None,
+            accessory=[],
+            inventory=[],
+            paralyzed=False,
+            scars=[],
+            tint="none",
+            skin="PINK",
+            white_patches_tint="none",
+            kitten_sprite=self.kitten_sprite,
+            adol_sprite=self.adolescent_pose,
+            adult_sprite=self.adult_pose,
+            senior_sprite=self.elder_pose,
+            para_adult_sprite= "para_adult_short0",
+            reverse=False,
+        )
+        # CHECKCUSTOM make it an empty pelt
 
         # CREATE CUSTOM CAT
         self.custom_cat = self.new_preview_cat(moons=0)
@@ -2736,7 +2735,7 @@ class CustomCatScreen(MakeClanScreenBase):
                         self.custom_cat.legacy_pelt.tortie_pattern = self.custom_cat.legacy_pelt.tortie_base
                         self.custom_cat.legacy_pelt.tortie_marking = "ONE"
                         # the tortie it was before it was unticked
-                        saved = getattr(self, "saved_tortie", None)
+                        saved = getattr(self, "saved_tortie", None) or {}
                         if saved:
                             colour, pattern, marking = saved["legacy"]
                             self.custom_cat.legacy_pelt.tortie_colour = colour or "GINGER"

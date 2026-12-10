@@ -83,6 +83,8 @@ class Cat:
 
     used_screen = screen
     current_pronoun_lang = None
+    # LG: the cat editor's picks (scripts/cat/legacy_pelt.py), set by LegacyPelt.apply_to_cat
+    legacy_pelt = None
 
     ages_info = get_config("cat_ages")
     age_moons = {

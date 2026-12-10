@@ -859,7 +859,7 @@ NORMAL_TAIL = {"manx": ["ab", "ab"], "jbob": ["Jb", "Jb"], "kab": ["Kab", "Kab"]
 
 def get_tail(genes):
     for name, (changes, manxtype) in TAILS.items():
-        wanted = dict(NORMAL_TAIL, **changes)
+        wanted = {**NORMAL_TAIL, **changes}
         if all(sorted(genes[g]) == sorted(pair) for g, pair in wanted.items()):
             if manxtype is None or genes.manxtype == manxtype or name == "American bobtail":
                 return name

@@ -315,6 +315,32 @@ class Clan:
             "clan.settings has been deprecated, use get_clan_setting() and set_clan_setting() instead. Unrecoverable."
         )
 
+    # LG: backstories a starting cat of an established Clan can have instead of clanborn
+    ESTABLISHED_START_BACKSTORIES = (
+        "halfclan1", "halfclan2", "halfclan4", "halfclan5", "halfclan6", "halfclan7", "halfclan8",
+        "halfclan9", "halfclan10", "outsider_roots1", "outsider_roots2", "outsider_roots3",
+        "outsider_roots4", "outsider_roots5", "outsider_roots6", "outsider_roots7", "outsider_roots8",
+        "loner1", "loner2", "kittypet1", "kittypet2", "kittypet3", "kittypet4", "kittypet5",
+        "kittypet6", "kittypet7", "rogue1", "rogue2", "rogue3", "rogue4", "rogue5", "rogue6",
+        "rogue7", "rogue8", "abandoned1", "abandoned2", "abandoned3", "abandoned4", "otherclan1",
+        "otherclan2", "otherclan3", "otherclan4", "otherclan5", "otherclan6", "otherclan7",
+        "otherclan8", "otherclan9", "otherclan10", "disgraced1", "disgraced2", "disgraced3",
+        "refugee1", "refugee2", "refugee3", "refugee4", "refugee5", "tragedy_survivor1",
+        "tragedy_survivor2", "tragedy_survivor3", "tragedy_survivor4", "tragedy_survivor5",
+        "tragedy_survivor6", "guided1", "guided2", "guided3", "guided4", "guided5", "guided6",
+        "orphaned1", "orphaned2", "orphaned3", "orphaned4", "orphaned5", "orphaned6", "orphaned7",
+        "outsider1", "outsider2", "outsider3", "outsider4", "outsider5", "outsider6",
+    )
+
+    @staticmethod
+    def founder_backstory_pool() -> list:
+        """LG: the founder backstories for a new Clan. Only one of the 'original Clan came back to
+        rebuild' stories per Clan, so they don't contradict each other."""
+        pool = list(BACKSTORIES["backstory_categories"]["clan_founder_backstories"])
+        unique = ["clan_founder4", "clan_founder13", "clan_founder14", "clan_founder15"]
+        kept = choice(unique)
+        return [story for story in pool if story not in unique or story == kept]
+
     def create_clan(
         self, your_cat=None, clan_age="new", unborn=False, clancount="singleclan"
     ):
@@ -457,6 +483,7 @@ class Clan:
         # give thoughts,actions and relationships to cats
         # LIFEGEN: this is moved down to after we generate outsiders and dead cats
         other_guides = [clan.instructor for clan in self.all_other_clans if clan.instructor]
+        founder_stories = self.founder_backstory_pool()
         for cat_id in Cat.all_cats:
             if cat_id not in self.clan_cats:
                 self.clan_cats.append(cat_id)
@@ -471,6 +498,21 @@ class Clan:
                     CatRank.NEWBORN,
                 ):
                     the_cat.backstory = "clan_founder"
+            # LG: the starting Clan's grown cats roll their founder backstory (spy, prophecy, former
+            # kittypet...); in an established Clan 1 in 5 came from outside and the rest were born there
+            if (
+                the_cat.backstory == "clan_founder"
+                and the_cat.status.alive_in_player_clan
+                and the_cat not in [self.instructor, self.demon]
+            ):
+                if the_cat.status.rank in (CatRank.KITTEN, CatRank.NEWBORN):
+                    the_cat.backstory = "clanborn"
+                elif self.clan_age == "new":
+                    the_cat.backstory = choice(founder_stories)
+                elif randint(1, 5) == 1:
+                    the_cat.backstory = choice(self.ESTABLISHED_START_BACKSTORIES)
+                else:
+                    the_cat.backstory = "clanborn"
             if the_cat.status.rank == CatRank.APPRENTICE:
                 the_cat.rank_change(CatRank.APPRENTICE, new_thought=False)
             the_cat.pelt.rebuild_sprite = True

@@ -8,15 +8,15 @@ I ask that if you make a fork or a version of this mod built off of my code, you
 
 ## How to play
 
-Versions downloaded before October 27, 2026 don't have run.command, so Mac players should download the latest version.
+**On Windows, download the app** (just below). There's nothing to install, it updates itself, and you don't need the source code or uv.
 
-On Windows you can download Lifegen Genetics as an app. On Mac and Linux (or if the app doesn't work on your PC), it runs from its source code: you install **uv**, and after that, starting the game is a double-click (or one command on Linux).
+**On Mac or Linux** (or if the app won't start on your PC), the game runs from its source code: see [Running from source](#running-from-source).
 
-Jump to: [Windows, the easy way](#windows-the-easy-way-no-setup) | [Windows (run.bat)](#windows) | [Mac](#mac) | [Linux](#linux) | [Updating](#updating-to-a-new-version) | [Problems](#if-something-goes-wrong)
+Jump to: [Windows app](#windows-the-app) | [Running from source](#running-from-source): [Windows (run.bat)](#windows-runbat), [Mac](#mac), [Linux](#linux) | [Updating](#updating-to-a-new-version) | [Problems](#if-something-goes-wrong)
 
 ---
 
-### Windows: the easy way (no setup)
+### Windows: the app
 
 1. [Download the newest version](https://github.com/Tropicaluwu/Lifegen-Genetics-dev/releases/latest/download/LifeGenGenetics_Win64.zip).
 2. Find the zip in your Downloads, right-click it and choose **Extract All**. Put the **LifeGenGenetics** folder somewhere easy to find, like your Documents (not in Program Files).
@@ -27,7 +27,9 @@ Jump to: [Windows, the easy way](#windows-the-easy-way-no-setup) | [Windows (run
 
 **Where are my Clans?** In the **LifeGenGenetics** folder, double-click **Open saves folder**. A window opens with your Clans in it. They aren't inside the game folder, so updating or deleting the game never touches them.
 
-If Windows blocks the app completely (Smart App Control), use [run.bat](#windows) instead.
+**The game closed by itself?** Double-click **Open saves folder**, go up one folder (click the folder name before **saves** in the address bar) and open **logs**. Send the newest file there with your bug report.
+
+If the app won't start on your PC, you can still play from the source code with [run.bat](#windows-runbat) instead.
 
 #### I already have Clans from run.bat. How do I bring them along?
 
@@ -44,13 +46,17 @@ Keep your old game folder until you've seen your Clans in the new one.
 
 ---
 
+## Running from source
+
+For Mac and Linux, or for Windows if the app won't start. If the Windows app works for you, you can skip all of this.
+
 You need an internet connection the first time you start the game with any of the ways below: uv downloads the right version of Python and everything the game needs.
 
 > **Important (run.bat, Mac and Linux only):** your Clans are saved in the **saves** folder inside the game folder. **Every time you download a new version, copy your saves folder into the new game folder**, or your Clans won't be there. See [Updating](#updating-to-a-new-version). The game tells you on the start screen when a new version is out.
 
 ---
 
-### Windows
+### Windows (run.bat)
 
 **1. Install uv (one time only)**
 
@@ -146,6 +152,8 @@ Some file managers can also start it: right-click **run.sh** and choose **Run as
 
 When a new version is out, the game shows **Update Available!** on the start screen. Click it to see how to update.
 
+**Playing the Windows app?** Click **update now** and you're done. The rest of this is for run.bat, Mac and Linux.
+
 Your saves are inside the game folder, in a folder called **saves**. So **every time** you update, bring them along:
 
 1. Download the new version the same way as the first time (green **Code** button, then **Download ZIP**) and unzip it.
@@ -173,7 +181,8 @@ Once your Clans show up in the new version, you can delete the old folder.
   3. When it's done, close the window and double-click **run.bat** as usual.
 - **"failed to hardlink file" or "incompatible hardlinks" (Windows):** the game folder is (or was) inside OneDrive. Move the game folder somewhere outside OneDrive, like **C:\Games**. Then delete the hidden **.venv** folder inside the game folder, open **PowerShell**, run `uv cache clean`, and start the game again. OneDrive can also get in the way of your saves, so the game is best kept outside it.
 - **"An Application Control policy has blocked this file" or "python.exe - Bad Image" (Windows 11):** this is Windows Smart App Control, not a broken download. See [Blocked by Smart App Control](#blocked-by-smart-app-control).
-- **My Clans are gone after updating:** copy the **saves** folder from the old game folder into the new one (see [Updating](#updating-to-a-new-version)).
+- **My Clans are gone in the Windows app:** they're probably still in your old run.bat folder. See [how to bring them along](#i-already-have-clans-from-runbat-how-do-i-bring-them-along).
+- **My Clans are gone after updating (run.bat, Mac, Linux):** copy the **saves** folder from the old game folder into the new one (see [Updating](#updating-to-a-new-version)).
 
 
 ### Blocked by Smart App Control
@@ -212,7 +221,7 @@ If it's still blocked and the error mentions `Python312\Lib\site-packages`, Wind
 
 ## What's new in v1.4
 
-**A Windows app**, with an update button: see [Windows, the easy way](#windows-the-easy-way-no-setup). Nothing else changes, and run.bat, Mac and Linux work as before.
+**A Windows app**, with an update button: see [Windows, the easy way](#windows-the-app). Nothing else changes, and run.bat, Mac and Linux work as before.
 
 ## What's new in v1.3
 

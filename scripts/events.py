@@ -1359,17 +1359,17 @@ def _match_both_sex_genes(main_genes, chimera_genes, parent_genes):
             return [x for x in s if x != "Y"][0] in mother_xs
         return any(sorted([m, father_x]) == sorted(s) for m in mother_xs)
 
-    best = None
+    best_changes, best_mother, best_father = None, [], None
     for m1 in xs:
         for m2 in xs:
             for f in xs:
                 if all(possible([m1, m2], f, s) for s in sets):
                     changes = sum(x not in mother.sexgene for x in {m1, m2}) + (f != father.sexgene[father_slot])
-                    if best is None or changes < best[0]:
-                        best = (changes, [m1, m2], f)
-    if best:
-        _give_alleles(mother.sexgene, best[1] if best[1][0] != best[1][1] else best[1][:1])
-        father.sexgene[father_slot] = best[2]
+                    if best_changes is None or changes < best_changes:
+                        best_changes, best_mother, best_father = changes, [m1, m2], f
+    if best_mother:
+        _give_alleles(mother.sexgene, best_mother if best_mother[0] != best_mother[1] else best_mother[:1])
+        father.sexgene[father_slot] = best_father
 
 
 def _match_polygene(kit_value, parent_values):
@@ -1831,7 +1831,8 @@ def generate_birth_event():
                 parent2 = pick_valid_parent(parent1, adoptive=True)
                 if parent2:
                     birth_type = BirthType.TWO_ADOPTIVE_PARENTS
-                    adoptive_parents = [parent1, parent2]
+                    # LG: IDs, not the cats: the save can't write a cat, so the game closed at the next save
+                    adoptive_parents = [parent1.ID, parent2.ID]
                     parent1 = None
                     parent2 = None
                 else:
