@@ -130,7 +130,7 @@ class LeaveClanWindow(GameWindow):
                     if self.the_cat.status.rank in (CatRank.DEPUTY, CatRank.LEADER):
                         self.the_cat.rank_change(CatRank.WARRIOR, resort=True)
                     self.the_cat.status.add_to_group(
-                        new_group_ID=str(self.new_group_ID),
+                        new_group_ID=str(self.new_group_ID), age=self.the_cat.age,
                         standing_with_past_group=CatStanding.LEFT,
                     )
                     self.the_cat.update_mentor()

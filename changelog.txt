@@ -1,3 +1,11 @@
+<strong>Lifegen Genetics v1.4.7</strong>
+
+New:
+- Brought up to date with Genemod (December 11, 2026): reworked tabby markings with a new sokoke fade image, cats who move to another Clan keep their age, the deputy choice works when the leader has left the Clan, a shorter list of skill suffixes, and longer names fit in the cat lists
+
+Fixes:
+- Making a Clan with the Bridge camp crashed the game, because the game looked for camp art that doesn't exist (a player report)
+
 <strong>Lifegen Genetics v1.4.6</strong>
 
 Fixes:

@@ -422,7 +422,8 @@ class MakeClanScreenBase(Screens):
         )
 
     def get_camp_bg(self, src=None):
-        camp_num = self.clan_info.camp_bg[-1]
+        # the number after "camp" (camp10 is the Bridge camp, so not just the last character)
+        camp_num = self.clan_info.camp_bg.removeprefix("camp")
         if src is None:
             src = pygame.image.load(self.get_camp_art_path(camp_num)).convert_alpha()
 

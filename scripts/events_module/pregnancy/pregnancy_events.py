@@ -44,7 +44,7 @@ def pick_carrier(cat, partners):
 
 
 def _kit_season() -> bool:
-    # the season cards say leafbare and leaffall, the seasons are Leaf-bare and Leaf-fall
+    # card lists may say leafbare or Leaf-bare (older Genemod used leafbare), so compare plainly
     def plain(season):
         return str(season).casefold().replace("-", "").replace(" ", "")
 
