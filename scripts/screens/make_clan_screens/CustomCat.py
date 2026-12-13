@@ -1932,6 +1932,9 @@ class CustomCatScreen(MakeClanScreenBase):
         else:
             for attr, value in eyes.items():
                 setattr(genes, attr, value)
+        # the white patches get their own fixed seed: the eye rolls above use more or fewer random
+        # numbers depending on the eye picked, which moved the white around (a player report)
+        random.seed(self.gene_seed + 1)
         genes.white_pattern = []
         genes.PhenotypeOutput(genes.white_pattern)
         genes.SpriteInfo(cat.moons)

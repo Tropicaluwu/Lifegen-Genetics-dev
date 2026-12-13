@@ -2433,13 +2433,12 @@ class OtherClan:
 
         self.name = name
         if not self.prefix:  # find name if clan has no name yet
-            used_names = [str(i.name) for i in game.clan.all_other_clans] + [
-                game.clan.name
-            ]
-            clan_names = get_possible_clan_names()
-            self.name = choice(clan_names)  # name property will set self.prefix
-            while self.name in used_names:  # making sure we don't repeat a name
-                self.name = choice(clan_names)
+            # LGG: compare the prefixes (the old check held prefixes against full "XClan" names, so
+            # it never matched), and when the player's own Clan names run out, use any name
+            used_names = {c.prefix.lower() for c in game.clan.all_other_clans + [game.clan] if c.prefix}
+            free = [n for n in get_possible_clan_names() if n.lower() not in used_names] or [
+                n for n in get_possible_clan_names(only_mine=False) if n.lower() not in used_names]
+            self.name = choice(free)  # name property will set self.prefix
         if biome:
             self.biome = biome
         else:

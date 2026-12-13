@@ -1,3 +1,10 @@
+<strong>Lifegen Genetics v1.4.8</strong>
+
+Fixes:
+- The profile could crash when flipping through cats with Next Cat, on a cat whose parent was missing from the save (a player report)
+- In the cat maker, picking an eye color re-rolled the white patches (a player report)
+- With "only use my names" on for Clan names, other Clans still got the game's names, and two Clans could end up with the same name (a player report)
+
 <strong>Lifegen Genetics v1.4.7</strong>
 
 New:

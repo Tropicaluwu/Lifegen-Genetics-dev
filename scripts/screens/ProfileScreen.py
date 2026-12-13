@@ -1455,7 +1455,8 @@ class ProfileScreen(Screens):
             # NEWLINE ----------
 
         # PARENTS
-        all_parents = [Cat.fetch_cat(i) for i in the_cat.get_parents()]
+        # a parent that no longer exists (a missing save entry) is left out instead of crashing the profile
+        all_parents = [p for p in (Cat.fetch_cat(i) for i in the_cat.get_parents()) if p]
         if all_parents:
             output += "\n"
             output += i18n.t(
