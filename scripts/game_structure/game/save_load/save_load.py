@@ -114,6 +114,11 @@ def read_clans():
         if not (save_dir / f"{name}clan.json").exists() and not (save_dir / name / "clan.json").exists():
             print(f"Skipping the saves folder {name}: its {name}clan.json file is missing")
             clan_list.remove(name)
+        # LG: a Clan whose creation stopped partway (crash or closed game) has its clan file but no
+        # clan_cats.json, and every start after that showed the cats file error (LGG issue #6)
+        elif not (save_dir / name / "clan_cats.json").exists():
+            print(f"Skipping the saves folder {name}: its clan_cats.json file is missing")
+            clan_list.remove(name)
     clan_list.sort()  # because iterdir doesn't guarantee an order, we guarantee alphabetical here
 
     if currentclan_path.exists():

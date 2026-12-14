@@ -2082,13 +2082,14 @@ class MurderScreen(Screens):
         discover_chance = self.get_discover_chance(
             cat_to_murder, accomplice, accompliced
         )
-        discovery_num = randint(1, 10)
+        # LG: the chance is out of 100 (5 to 95), so is the roll. It was 1 to 10, so almost every murder was found out
+        discovery_num = randint(1, 100)
 
         # only a leader victim has lives to lose
         if cat_to_murder.status.rank == CatRank.LEADER and not all_leader_lives:
             self._lives_clan(cat_to_murder).leader_lives -= 1
             # LG: they wake up knowing who did it, so very likely to be found out, but never certain
-            discover_chance = min(max(discover_chance, randint(7, 9)), 9)
+            discover_chance = min(max(discover_chance, randint(70, 90)), 90)
         # if u kill the leader n they wake up like an hour later Yeah ur probably gonna get caught
         cat_to_murder.die()
         # discover_chance = 3

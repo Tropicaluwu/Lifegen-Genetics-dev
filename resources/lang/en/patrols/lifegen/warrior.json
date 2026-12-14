@@ -965,7 +965,7 @@
             {
                 "frequency": 4,
                 "strings": [
-                    "Already imagining sickness sweeping through the camp, you quickly remove the offending piece, then diligently comb the rest of the fresh-kill pile and identify some more stale prey. l_n nods as {PRONOUN/l_n/subject} {VERB/l_n/pass/passes}, recognizing your effort."
+                    "Already imagining sickness sweeping through the camp, you quickly remove the offending piece, then diligently comb the rest of the fresh-kill pile and identify some more stale prey. Your Clanmates nod as they pass, recognizing your effort."
                 ],
                 "involved_cats": {
                     "s_c0": {

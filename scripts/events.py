@@ -292,7 +292,7 @@ def _one_moon_impl():
     your_cat.inheritance = Inheritance(your_cat)
     blood_kits = len(your_cat.inheritance.get_blood_kits())
     checks = [
-        len(your_cat.apprentice),
+        list(your_cat.apprentice),
         len(your_cat.mate),
         blood_kits,
         game.clan.leader.ID if game.clan.leader else None,
@@ -745,7 +745,7 @@ def _one_moon_impl():
 
     generate_dialogue_focus()
     checks = [
-        len(game.clan.your_cat.apprentice),
+        list(game.clan.your_cat.apprentice),
         len(game.clan.your_cat.mate),
         len(game.clan.your_cat.inheritance.get_blood_kits())
         if game.clan.your_cat.inheritance
@@ -2612,7 +2612,11 @@ def generate_outsider_age_ceremony():
 def check_gain_app(checks):
     if game.clan.your_cat.dead or game.clan.your_cat.status.is_outsider:
         return
-    if len(game.clan.your_cat.apprentice) == checks[0] + 1:
+    # LG: every apprentice the player's cat didn't have at the start of the moon. A count missed one
+    # when another apprentice graduated the same moon
+    for app_id in [a for a in game.clan.your_cat.apprentice if a not in checks[0]]:
+        if app_id not in Cat.all_cats:
+            continue
         switch_set_value(Switch.request_apprentice, False)
         d_txt = lifegen_ceremonies
         ceremony_txt = random.choice(
@@ -2628,7 +2632,7 @@ def check_gain_app(checks):
                 r"(?<!\/)l_n(?!\/)", str(game.clan.deputy.name), ceremony_txt
             )
             cat_dict["l_n"] = game.clan.deputy
-        app = Cat.all_cats[game.clan.your_cat.apprentice[-1]]
+        app = Cat.all_cats[app_id]
         cat_dict["app1"] = app
         ceremony_txt = re.sub(r"(?<!\/)app1(?!\/)", str(app.name), ceremony_txt)
         process_text_dict = cat_dict.copy()

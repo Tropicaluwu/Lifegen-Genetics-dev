@@ -1,3 +1,12 @@
+<strong>Lifegen Genetics v1.4.9</strong>
+
+Fixes:
+- In classic mode, clicking a healer in the Healer's den crashed the game (a player report)
+- A warrior patrol about stale prey showed l_n instead of a name
+- When the player's cat's apprentice became a warrior and a new apprentice came the same moon, the new apprentice's ceremony didn't show
+- If making a Clan stopped partway (a crash or a closed game), every start after that showed "There was an error loading the cats file!". That half-made Clan is skipped now (a player report)
+- Murders on the murder screen were found out almost every time: the discovery chance (out of 100) was rolled from 1 to 10. Now the chance shown is the real one
+
 <strong>Lifegen Genetics v1.4.8</strong>
 
 Fixes:

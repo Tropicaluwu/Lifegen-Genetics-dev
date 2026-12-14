@@ -67,38 +67,40 @@ class MedDenScreen(Screens):
 
             if event.ui_element == self.back_button:
                 self.change_screen(game.last_screen_forupdate)
-            elif event.ui_element == self.elements["next_med_arrow"]:
+            elif event.ui_element == self.elements.get("next_med_arrow"):
                 self.meds.rotate(-1)
                 self.update_med_cat()
-            elif event.ui_element == self.elements["prior_med_arrow"]:
+            elif event.ui_element == self.elements.get("prior_med_arrow"):
                 self.meds.rotate(1)
                 self.update_med_cat()
-            elif event.ui_element == self.elements["next_cat_page_arrow"]:
+            elif event.ui_element == self.elements.get("next_cat_page_arrow"):
                 self.current_page += 1
                 self.update_tab_and_page()
-            elif event.ui_element == self.elements["prior_cat_page_arrow"]:
+            elif event.ui_element == self.elements.get("prior_cat_page_arrow"):
                 self.current_page -= 1
                 self.update_tab_and_page()
-            elif event.ui_element == self.elements["severe_tab"]:
+            elif event.ui_element == self.elements.get("severe_tab"):
                 self.tab_showing = "severe"
                 self.update_tab_and_page(changed_tab=True)
-            elif event.ui_element == self.elements["major_tab"]:
+            elif event.ui_element == self.elements.get("major_tab"):
                 self.tab_showing = "major"
                 self.update_tab_and_page(changed_tab=True)
-            elif event.ui_element == self.elements["minor_tab"]:
+            elif event.ui_element == self.elements.get("minor_tab"):
                 self.tab_showing = "minor"
                 self.update_tab_and_page(changed_tab=True)
-            elif event.ui_element in self.elements["cat_list"].cat_sprites.values():
+            # LGG: classic mode has no sick cat list or page arrows, .get keeps the healer
+            # click from crashing there (a player report)
+            elif "cat_list" in self.elements and event.ui_element in self.elements["cat_list"].cat_sprites.values():
                 cat = event.ui_element.return_cat_object()
                 switch_set_value(Switch.cat, cat.ID)
                 self.change_screen(GameScreen.PROFILE)
-            elif event.ui_element == self.elements["med_image"]:
+            elif event.ui_element == self.elements.get("med_image"):
                 cat = event.ui_element.return_cat_object()
                 # it's empty when the Clan has no healers
                 if cat:
                     switch_set_value(Switch.cat, cat.ID)
                     self.change_screen(GameScreen.PROFILE)
-            elif event.ui_element == self.elements["open_log"]:
+            elif event.ui_element == self.elements.get("open_log"):
                 HerbManagementWindow(den_button=False)
 
     def screen_switches(self):
