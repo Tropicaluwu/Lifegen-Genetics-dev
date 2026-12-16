@@ -911,7 +911,9 @@ def get_size(genes):
 def set_size(genes, value):
     index = SIZES.index(value.lower())
     genes.height_value = genes.height_indexes[index]
-    genes.shoulder_height = 0  # worked out again from the new size
+    # both worked out again from the new size, or a tom's or runt's factor pushes it into the next size
+    genes.shoulder_height = 0
+    genes.height_multiplier = 0
 
 
 def menu(label, options, read, write, **kwargs):

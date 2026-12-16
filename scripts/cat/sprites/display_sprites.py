@@ -1049,19 +1049,21 @@ def create_cat(cat, phenotype, cat_sprite, sprite_age, season_override, merle=Fa
         charc = apply_stripe_colour(charc, stripe_colour, coloursurface, is_red)
         stripebase.blit(charc, (0, 0))
         
-        if phenotype.soktype != "normal markings" or phenotype.ghosting[0] == "Gh":
+        if phenotype.sokoke > 0 or phenotype.ghosting[0] == "Gh":
             golden_gradient = pygame.Surface((sprites.size, sprites.size), pygame.HWSURFACE | pygame.SRCALPHA)
             golden_gradient2 = sprites.sprites["sokoke gradient" + cat_sprite].copy()
-            
-            golden_gradient.blit(golden_gradient2, (0, 0))
-            golden_gradient.blit(golden_gradient2, (0, 0))
 
-            if phenotype.soktype == "full faded":
-                golden_gradient2.set_alpha(100)
-            elif phenotype.soktype == "mild fading" or phenotype.ghosting[0] == "Gh":
-                golden_gradient.blit(golden_gradient2, (0, 0))
+            opacity = 25*phenotype.sokoke
+            if phenotype.ghosting[0] == "Gh":
+                opacity = min(255, opacity+75)
 
-            golden_gradient.blit(golden_gradient2, (0, 0))
+            golden_gradient.fill((255, 255, 255, 255))
+            golden_gradient.blit(golden_gradient2, (0, 0), special_flags=pygame.BLEND_RGBA_SUB)
+            golden_gradient2 = golden_gradient.copy()
+            golden_gradient2.fill((255, 255, 255, opacity), special_flags=pygame.BLEND_RGBA_MULT)
+            golden_gradient.fill((255, 255, 255, 255))
+            golden_gradient.blit(golden_gradient2, (0, 0), special_flags=pygame.BLEND_RGBA_SUB)
+
             golden_gradient.blit(create_charcoal_base(is_red=is_red, is_amber=is_amber), (0, 0))
 
             stripebase.blit(golden_gradient, (0, 0), special_flags=pygame.BLEND_RGBA_MIN)
@@ -1969,6 +1971,7 @@ def update_mask(cat):
 
 
 def calculate_size(cat):
+    height = cat.phenotype.shoulder_height * cat.phenotype.height_multiplier
     if cat.age in [CatAge.NEWBORN, CatAge.KITTEN]:
         size = "average"
         if cat.phenotype.growth_pattern == "big-kitten":
@@ -1979,13 +1982,13 @@ def calculate_size(cat):
             size = "runt"
         return size
     elif (cat.age == CatAge.ADOLESCENT or (cat.moons < 24 and cat.phenotype.growth_pattern == "slow")):
-        start_point = cat.phenotype.shoulder_height * 0.66 if cat.phenotype.growth_pattern == "slow" else cat.phenotype.shoulder_height * 0.75
+        start_point = height * (0.66 if cat.phenotype.growth_pattern == "slow" else 0.75)
         period = 18 if cat.phenotype.growth_pattern == "slow" else 6
         difference = 24-cat.moons if cat.phenotype.growth_pattern == "slow" else 12-cat.moons
         difference = max(0, difference)
-        step = (cat.phenotype.shoulder_height - start_point) / period
+        step = (height - start_point) / period
 
-        height = round(cat.phenotype.shoulder_height - (difference * step), 2)
+        height = round(height - (difference * step), 2)
         return height
 
-    return cat.phenotype.shoulder_height
+    return round(height, 2)

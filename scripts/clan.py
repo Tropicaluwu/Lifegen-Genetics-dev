@@ -1333,7 +1333,7 @@ class Clan:
 
         # LG
         your_cat = None
-        if clan_data["your_cat"]:
+        if clan_data.get("your_cat"):
             your_cat = Cat.all_cats.get(clan_data["your_cat"])
         if your_cat is None:
             print("You don't have a cat! Choosing one for you...")

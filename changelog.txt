@@ -1,3 +1,11 @@
+<strong>Lifegen Genetics v1.4.10</strong>
+
+New:
+- Brought up to date with Genemod (December 15, 2026): hunger can stunt a young cat's growth, atypical mackerel and swirled tabbies, and reworked breeds
+
+Fixes:
+- A Clan made in Genemod (a save with no player's cat) crashed on load. It loads now, and a random cat becomes the player's cat
+
 <strong>Lifegen Genetics v1.4.9</strong>
 
 Fixes:
