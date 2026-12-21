@@ -242,8 +242,9 @@ def _retrieve_secret_kittens(cat, other_cat, surrogate, clan):
                 insert=i18n.t("conditions.pregnancy.kit_amount", count=len(kits)),
             )
             for p in cat.mate:
-                par = Cat.fetch_cat(p)
-                par.birth_cooldown = birth_cooldown
+                par = Cat.all_cats.get(p)
+                if par and not par.dead:
+                    par.birth_cooldown = birth_cooldown
         else:
             print_event = i18n.t(
                 "conditions.pregnancy.pregnant_secret",

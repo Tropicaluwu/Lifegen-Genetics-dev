@@ -320,6 +320,34 @@ def find_special_list_types(text):
     return text, senses, list_type, cat_tag
 
 
+def disaster_text(Cat, lines):
+    """Choose a disaster line that can name every cat it needs."""
+    clan = game.clan
+    roles = {"lead_name": clan.leader, "dep_name": clan.deputy}
+    healers = find_alive_cats_with_rank(Cat, [CatRank.MEDICINE_CAT, CatRank.MEDICINE_APPRENTICE])
+    roles["med_name"] = choice(healers) if healers else None
+    if any("r_c" in line for line in lines):
+        candidates = [cat for cat in Cat.all_cats_list if cat.status.alive_in_player_clan and cat.moons >= 6]
+        roles["r_c"] = choice(candidates) if candidates else None
+    available = {
+        code: cat for code, cat in roles.items()
+        if cat and cat.status.alive_in_player_clan
+    }
+    # Saved disasters can still contain the old capitalized placeholder.
+    options = [
+        line.replace("Lead_name", "lead_name") for line in lines
+        if all(code in available or code not in line.lower() for code in roles)
+    ]
+    text = choice(options) if options else "The cats of c_n gather to decide what to do next."
+    names = {
+        code: (str(cat.name), choice(cat.pronouns))
+        for code, cat in available.items() if code in text
+    }
+    if names:
+        text = process_text(text, names)
+    return text.replace("c_n", str(clan.name))
+
+
 def ongoing_event_text_adjust(Cat, text, clan=None, other_clan_name=None):
     """
     This function is for adjusting the text of ongoing events

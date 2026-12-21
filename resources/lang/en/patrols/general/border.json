@@ -2305,9 +2305,6 @@
             },
             {
                 "frequency": 3,
-                "required_cat_types": {
-                    "normal adult": [1, 1]
-                },
                 "strings": [
                     "p_l soon realizes that the pawprints smell of c_n. Someone must have wandered through this section of the border recently, but it's not a threat."
                 ],
@@ -2549,7 +2546,7 @@
                     "normal adult": [1, 1]
                 },
                 "strings": [
-                    "The pawprints lead to a trespassing rogue. s_c0 tries to set up a trap by using grass to cover an abandoned rabbit burrow. The intruder falls right in and cowers to realize {PRONOUN/n_c0/subject}{VERB/n_c0/'ve/'s} been caught and trapped by c_n, and {PRONOUN/n_c0/subject}{VERB/n_c0/'re/'s} escorted to the border with the lesson firmly learned."
+                    "The pawprints lead to a trespassing rogue. p_l tries to set up a trap by using grass to cover an abandoned rabbit burrow. The intruder falls right in and cowers to realize {PRONOUN/n_c0/subject}{VERB/n_c0/'ve/'s} been caught and trapped by c_n, and {PRONOUN/n_c0/subject}{VERB/n_c0/'re/'s} escorted to the border with the lesson firmly learned."
                 ],
                 "involved_cats": {
                     "p_l": {

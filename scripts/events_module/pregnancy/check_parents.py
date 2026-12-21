@@ -72,7 +72,7 @@ def check_if_can_have_kits(cat, for_surrogate=False, allow_unmated: bool = False
                     f"WARNING: {cat.name}  has an invalid mate # {mate_id}. This has been unset."
                 )
                 cat.mate.remove(mate_id)
-    else:
+    if not cat.mate:
         # if the cat has no mate, and we don't allow single parents, unmated parents, or affairs
         # then they can't have kits
         if (
@@ -87,11 +87,11 @@ def check_if_can_have_kits(cat, for_surrogate=False, allow_unmated: bool = False
     return True
 
 
-def check_second_parent(cat: Cat, second_parent: Cat) -> tuple[bool, bool]:
+def check_second_parent(cat: Cat, second_parent: Optional[list]) -> tuple[bool, bool, Optional[list]]:
     """
     This checks to see if the chosen second parent can have kits. It assumes CAT can have kits.
     returns:
-    parent can have kits, kits are adopted
+    parent can have kits, kits are adopted, eligible parents
     """
 
     surrogates = get_clan_setting("surrogates")
@@ -123,7 +123,7 @@ def check_second_parent(cat: Cat, second_parent: Cat) -> tuple[bool, bool]:
     else:
         second_parent_copy = []
         for x in second_parent:
-            if check_if_can_have_kits(x) or x == None:
+            if check_if_can_have_kits(x):
                 second_parent_copy.append(x)
 
         second_parent = second_parent_copy
@@ -162,33 +162,20 @@ def get_second_parent(cat, clan):
     # randomly select a mate of given cat
     samesex = get_clan_setting("same sex birth")
 
+    partners = [partner for ident in cat.mate if (partner := Cat.all_cats.get(ident)) and not partner.dead]
     mate = None
-    if len(cat.mate) > 0:
-        mate = []
-        if get_clan_setting('multisire'):
-            mate_copy = cat.mate.copy()
-            for x in mate_copy:
-                mate.append(cat.fetch_cat(x))
-
-        else:
-            mate.append(cat.fetch_cat(choice(cat.mate)))
-
-    # if the sex does matter, choose the best solution to allow kits
-    if not samesex and mate and not cat_is_amab(cat):
-        opposite_mate = [cat.fetch_cat(mate_id) for mate_id in cat.mate if xor(cat_is_amab(cat.fetch_cat(
-            mate_id)), cat_is_amab(cat)) and "sterile" not in cat.fetch_cat(mate_id).permanent_conditions]
-        if len(opposite_mate) > 0:
-            mate = opposite_mate
-            if not get_clan_setting('multisire'):
-                mate = [choice(opposite_mate)]
-    elif not samesex and mate and cat_is_amab(cat):
-        opposite_mate = [cat.fetch_cat(mate_id) for mate_id in cat.mate if xor(cat_is_amab(cat.fetch_cat(
-            mate_id)), cat_is_amab(cat)) and "sterile" not in cat.fetch_cat(mate_id).permanent_conditions]
-        if len(opposite_mate) > 0:
-            mate = [choice(opposite_mate)]
-
-    if not cat.mate and not get_clan_setting('unmated parentage'):
-        return mate, False
+    if partners:
+        multisire = get_clan_setting("multisire")
+        mate = partners if multisire else [choice(partners)]
+        if not samesex:
+            compatible = [
+                partner for partner in partners
+                if cat_is_amab(partner) != cat_is_amab(cat) and "sterile" not in partner.permanent_conditions
+            ]
+            if compatible:
+                mate = compatible if multisire and not cat_is_amab(cat) else [choice(compatible)]
+    elif not get_clan_setting("unmated parentage"):
+        return None, False
 
     affair_allowed = get_clan_setting("affair")
     if mate and not affair_allowed:
@@ -222,13 +209,7 @@ def get_second_parent(cat, clan):
         return mate, True
 
     # RANDOM AFFAIR & COPARENTING
-    if not cat.mate:
-        # is there's no mate to cheat on then this isn't an affair, rather it's coparenting
-        coparenting = True
-    else:
-        coparenting = False
-
-    if coparenting:
+    if not mate:
         chance = get_config("pregnancy.unmated_random_affair_chance")
     else:
         chance = get_config("pregnancy.random_affair_chance")
@@ -281,19 +262,8 @@ def handle_surrogate(cat, other_cats, clan):
     only_outside = get_clan_setting("only outside surrogates")
     only_clancat = get_clan_setting("only clan surrogates") and game.clan.clancount == "multiclan"
     only_clanmate = get_clan_setting("only inclan surrogates")
-    mate = []
-
-    # gather up mates to participate in the *selection* ig
-    if len(cat.mate) > 0:
-        mate_copy = cat.mate
-        for x in mate_copy:
-            mate.append(cat.fetch_cat(x))
-
-    all_cats = [cat] + mate
-    if other_cats[1:]:
-        all_cats += other_cats[1:]
-
-    all_cats = list(set(all_cats))
+    mates = [Cat.all_cats.get(ident) for ident in cat.mate]
+    all_cats = {c for c in [cat, *mates, *other_cats[1:]] if c and not c.dead}
 
     backstories = {
         CatSocial.LONER : 'loner_backstories',
@@ -491,6 +461,8 @@ def _determine_highest_romantic_relation(
     )
 
     # AFFAIR
+    if mate and not relationship_with_mate:
+        return None
     if mate and highest_romantic_relation:
         # Love affair calculation when the cat has a mate
         love_affair_chance = _get_love_affair_chance(
@@ -607,9 +579,8 @@ def check_parent_rank(cat):
         elif cat.mate:
             if all(
                 [
-                    cat.fetch_cat(mate_id).status.rank
-                    not in get_config("pregnancy.can_have_kits")
-                    for mate_id in cat.mate
+                    partner.status.rank not in get_config("pregnancy.can_have_kits")
+                    for mate_id in cat.mate if (partner := cat.fetch_cat(mate_id))
                 ]
             ):
                 return False

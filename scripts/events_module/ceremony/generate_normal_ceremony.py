@@ -55,7 +55,15 @@ def create_ceremony(
 
     # LG: don't crash if no ceremony fits
     if not chosen_ceremony:
-        print(f"WARNING: A ceremony could not be chosen for {main_cat.name}")
+        name = str(main_cat.name)
+        if old_name and old_name != name:
+            main_cat.history.prev_names.append(old_name)
+            text = f"{old_name} is now known as {name}."
+        else:
+            role = main_cat.status.rank.value
+            article = "an" if role[0] in "aeiou" else "a"
+            text = f"{name} is now {article} {role}."
+        game.cur_events_list.append(EventInformation(text, ["ceremony"], [main_cat.ID], clan=clan.group_ID))
         return
 
     # we won't actually use results or rel results for ceremonies

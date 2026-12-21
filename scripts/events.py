@@ -83,6 +83,7 @@ from scripts.game_structure import game, constants
 from scripts.game_structure.localization import load_lang_resource
 from scripts.ui.windows.save_error import SaveErrorWindow
 from scripts.events_module.text_adjust import (
+    disaster_text,
     ongoing_event_text_adjust,
     event_text_adjust,
     adjust_list_text,
@@ -2371,34 +2372,25 @@ def generate_kit_events():
 
 
 def generate_app_ceremony():
-    global lifegen_ceremonies
+    cat_dict = {}
+    mentor = Cat.all_cats.get(game.clan.your_cat.mentor)
+    if mentor and not mentor.status.alive_in_player_clan:
+        mentor = None
+    meds = []
     try:
         ceremony_txt = ""
         if game.clan.your_cat.status.is_shunned():
-            ceremony_txt = ceremony_txt = random.choice(
+            ceremony_txt = random.choice(
                 lifegen_ceremonies["apprentice ceremony shunned"]
             )
         else:
-            no_leader = False
-            no_deputy = False
-            no_medcat = False
-            if (not game.clan.leader) or (
-                not game.clan.leader.status.alive_in_player_clan
-            ):
-                no_leader = True
-            if (not game.clan.deputy) or (
-                not game.clan.deputy.status.alive_in_player_clan
-            ):
-                no_deputy = True
-            if (
-                len(
-                    find_alive_cats_with_rank(
-                        Cat, [CatRank.MEDICINE_CAT, CatRank.MEDICINE_APPRENTICE]
-                    )
-                )
-                == 0
-            ):
-                no_medcat = True
+            no_leader = not (game.clan.leader and game.clan.leader.status.alive_in_player_clan)
+            no_deputy = not (game.clan.deputy and game.clan.deputy.status.alive_in_player_clan)
+            meds = [
+                c for c in find_alive_cats_with_rank(Cat, [CatRank.MEDICINE_APPRENTICE, CatRank.MEDICINE_CAT])
+                if c is not game.clan.your_cat
+            ]
+            no_medcat = not meds
 
             add_on_lead = ""
             # LGG: clan_cats keeps the dead too, count the living
@@ -2412,7 +2404,7 @@ def generate_app_ceremony():
             elif no_leader:
                 add_on_lead = " no leader"
 
-            add_on_mentor = " no mentor" if not game.clan.your_cat.mentor else ""
+            add_on_mentor = " no mentor" if not mentor and add_on_lead != " no one" else ""
             ceremony_txt = random.choice(
                 lifegen_ceremonies[
                     f"{game.clan.your_cat.status.rank.lifegen_name()} ceremony{add_on_lead}{add_on_mentor}"
@@ -2431,28 +2423,15 @@ def generate_app_ceremony():
                 r"(?<!\/)d_n(?!\/)", str(game.clan.deputy.name), ceremony_txt
             )
             cat_dict["d_n"] = game.clan.deputy
-        # LGG: the ranks went in without a list, so "apprentice" matched as part of "medicine cat
-        # apprentice" and your new apprentice could stand in for the leader at their own ceremony
-        meds = [
-            c
-            for c in find_alive_cats_with_rank(
-                Cat, [CatRank.MEDICINE_APPRENTICE, CatRank.MEDICINE_CAT]
-            )
-            if c is not game.clan.your_cat
-        ]
         if meds:
             random_med = random.choice(meds)
             ceremony_txt = re.sub(
                 r"(?<!\/)r_m(?!\/)", str(random_med.name), ceremony_txt
             )
             cat_dict["r_m"] = random_med
-        if game.clan.your_cat.mentor:
-            ceremony_txt = re.sub(
-                r"(?<!\/)m_n(?!\/)",
-                str(Cat.all_cats[game.clan.your_cat.mentor].name),
-                ceremony_txt,
-            )
-            cat_dict["m_n"] = Cat.all_cats[game.clan.your_cat.mentor]
+        if mentor:
+            ceremony_txt = re.sub(r"(?<!/)m_n(?!/)", str(mentor.name), ceremony_txt)
+            cat_dict["m_n"] = mentor
 
         process_text_dict = cat_dict.copy()
         for abbrev in process_text_dict.keys():
@@ -2472,72 +2451,43 @@ def generate_app_ceremony():
 
 
 def generate_ceremony():
-    if game.clan.your_cat.former_mentor:
-        if (
-            Cat.all_cats[game.clan.your_cat.former_mentor[-1]].dead
-            and game.clan.your_cat.status.rank == CatRank.MEDICINE_CAT
-        ):
-            ceremony_txt = random.choice(
-                lifegen_ceremonies[
-                    game.clan.your_cat.status.rank.lifegen_name() + "_ceremony_no_mentor"
-                ]
-            )
+    player = game.clan.your_cat
+    rank = player.status.rank
+    mentor = Cat.all_cats.get(player.former_mentor[-1]) if player.former_mentor else None
+    if mentor and mentor.dead and rank == CatRank.MEDICINE_CAT:
+        mentor = None
 
-        if game.clan.your_cat.status.is_forgiven():
-            try:
-                ceremony_txt = random.choice(
-                    lifegen_ceremonies[
-                        game.clan.your_cat.status.rank.lifegen_name() + "_ceremony forgiven"
-                    ]
-                )
-            except:
-                ceremony_txt = random.choice(
-                    lifegen_ceremonies[game.clan.your_cat.status.rank.lifegen_name() + "_ceremony"]
-                )
+    speaker = next(
+        (cat for cat in (game.clan.leader, game.clan.deputy)
+         if cat and cat is not player and cat.status.alive_in_player_clan),
+        None,
+    )
+    cat_dict = {}
+    if speaker is None:
+        adults = [
+            cat for cat in Cat.all_cats_list
+            if cat is not player and cat.status.alive_in_player_clan
+            and cat.moons >= 12 and not cat.status.rank.is_any_apprentice_rank()
+        ]
+        speaker = max(adults, key=lambda c: (c.status.rank == CatRank.MEDICINE_CAT, c.moons), default=None)
+        if speaker:
+            ceremony_txt = f"With no leader or deputy, {speaker.name} steps forward to give you your full name. From now on, you will be known as {player.name}."
         else:
-            ceremony_txt = random.choice(
-                lifegen_ceremonies[game.clan.your_cat.status.rank.lifegen_name() + "_ceremony"]
-            )
-        former_mentor = Cat.all_cats[game.clan.your_cat.former_mentor[-1]]
-        ceremony_txt = re.sub(
-            r"(?<!\/)m_n(?!\/)", str(former_mentor.name), ceremony_txt
-        )
-        cat_dict["m_n"] = former_mentor
+            ceremony_txt = f"With no one to lead your ceremony, you choose your own name. You are {player.name}."
     else:
-        if game.clan.your_cat.status.is_forgiven():
-            try:
-                ceremony_txt = random.choice(
-                    lifegen_ceremonies[
-                        game.clan.your_cat.status.rank.lifegen_name() + "_ceremony_no_mentor forgiven"
-                    ]
-                )
-            except:
-                ceremony_txt = random.choice(
-                    lifegen_ceremonies[
-                        game.clan.your_cat.status.rank.lifegen_name() + "_ceremony_no_mentor"
-                    ]
-                )
-        else:
-            ceremony_txt = random.choice(
-                lifegen_ceremonies[
-                    game.clan.your_cat.status.rank.lifegen_name() + "_ceremony_no_mentor"
-                ]
-            )
-
-    ceremony_txt = ceremony_txt.replace("c_n", str(game.clan.name))
-    ceremony_txt = ceremony_txt.replace("y_c", str(game.clan.your_cat.name))
-
-    if game.clan.leader and game.clan.leader.status.alive_in_player_clan:
-        ceremony_txt = re.sub(
-            r"(?<!\/)l_n(?!\/)", str(game.clan.leader.name), ceremony_txt
-        )
-        cat_dict["l_n"] = game.clan.leader
-    elif game.clan.deputy and game.clan.deputy.status.alive_in_player_clan:
-        ceremony_txt = re.sub(
-            r"(?<!\/)l_n(?!\/)", str(game.clan.deputy.name), ceremony_txt
-        )
-        # LGG: the deputy stands in as l_n, so the l_n pronoun tags need them under l_n
-        cat_dict["l_n"] = game.clan.deputy
+        key = rank.lifegen_name() + "_ceremony"
+        if not mentor:
+            key += "_no_mentor"
+        if player.status.is_forgiven() and key + " forgiven" in lifegen_ceremonies:
+            key += " forgiven"
+        ceremony_txt = random.choice(lifegen_ceremonies[key])
+        cat_dict["l_n"] = speaker
+        if mentor:
+            cat_dict["m_n"] = mentor
+        for code, cat in cat_dict.items():
+            ceremony_txt = re.sub(r"(?<!/)" + code + r"(?!/)", lambda _, name=str(cat.name): name, ceremony_txt)
+        ceremony_txt = ceremony_txt.replace("c_n", str(game.clan.name))
+        ceremony_txt = ceremony_txt.replace("y_c", str(player.name))
 
     random_honor = None
 
@@ -4255,63 +4205,51 @@ def handle_disaster(current_disaster, resource=[]):
 
     current_moon = game.clan.disaster_moon
     if current_moon == 0:
-        event_string = random.choice(current_disaster["trigger_events"])
+        event_string = disaster_text(Cat, current_disaster["trigger_events"])
         game.clan.disaster_moon += 1
     elif current_moon < current_disaster["duration"]:
         possible_events = current_disaster["progress_events"][
             "moon" + str(current_moon)
         ]
 
-        possible_events = [
-            event
-            for event in possible_events
-            if not (not game.clan.leader and "lead_name" in event)
-            and not (not game.clan.deputy and "dep_name" in event)
-            and not (not game.clan.medicine_cat and "med_name" in event)
-        ]
-
-        event_string = random.choice(possible_events)
+        event_string = disaster_text(Cat, possible_events)
 
         game.clan.disaster_moon += 1
         handle_disaster_impacts(current_disaster)
         if (
             random.randint(1, 30) == 1
             and not game.clan.second_disaster
-            and current_disaster["secondary_disasters"]
+            and current_disaster.get("secondary_disasters")
         ):
             game.clan.second_disaster = random.choice(
                 list(current_disaster["secondary_disasters"].keys())
             )
-            secondary_event_string = random.choice(
+            secondary_event_string = disaster_text(
+                Cat,
                 current_disaster["secondary_disasters"][game.clan.second_disaster][
                     "trigger_events"
                 ]
             )
-            secondary_event_string = ongoing_event_text_adjust(
-                Cat, secondary_event_string
-            )
             game.cur_events_list.append(EventInformation(secondary_event_string, "alert"))
     else:
-        event_string = random.choice(current_disaster["conclusion_events"])
+        event_string = disaster_text(Cat, current_disaster["conclusion_events"])
         game.clan.disaster_moon = 0
         game.clan.disaster = ""
 
-    event_string = ongoing_event_text_adjust(Cat, event_string)
     game.cur_events_list.insert(0, EventInformation(event_string, "alert"))
     if game.clan.second_disaster:
         handle_second_disaster(resource=resource)
 
 
 def handle_disaster_impacts(current_disaster):
-    for i in range(random.randint(0, 2)):
-        cat = Cat.all_cats.get(random.choice(game.clan.clan_cats))
-        for j in range(20):
-            if cat.status.is_outsider or cat.dead or cat.moons < 6:
-                cat = Cat.all_cats.get(random.choice(game.clan.clan_cats))
-            else:
-                break
-        if cat.status.is_outsider or cat.dead or cat.moons < 6:
+    for _ in range(random.randint(0, 2)):
+        candidates = [
+            cat for ident in game.clan.clan_cats
+            if (cat := Cat.all_cats.get(ident)) and not cat.status.is_outsider and not cat.dead and cat.moons >= 6
+        ]
+        if not candidates:
             return
+        cat = random.choice(candidates)
         if current_disaster["collateral_damage"]:
             if random.randint(1, 10) == 1:
                 if random.randint(1, 5) == 1:
@@ -4332,39 +4270,25 @@ def handle_disaster_impacts(current_disaster):
                         random.choice(current_disaster["collateral_damage"]["injuries"]),
                     )
             else:
-                if "deaths" in current_disaster["collateral_damage"]:
-                    if cat.status.rank == CatRank.LEADER:
-                        cat.history.add_death(
-                            death_text=current_disaster["collateral_damage"]["deaths"][
-                                "history_text"
-                            ]["lead_death"]
-                        )
-                    else:
-                        cat.history.add_death(
-                            death_text=current_disaster["collateral_damage"]["deaths"][
-                                "history_text"
-                            ]["reg_death"]
-                        )
+                deaths = current_disaster["collateral_damage"].get("deaths")
+                if deaths:
+                    history = deaths["history_text"]
+                    key = "lead_death" if cat.status.rank == CatRank.LEADER else "reg_death"
+                    cat.history.add_death(death_text=history.get(key, history["reg_death"]))
                     cat.die()
-                    death_text = (
-                        random.choice(
-                            current_disaster["collateral_damage"]["deaths"][
-                                "death_text"
-                            ]
-                        )
-                        .replace("m_c", str(cat.name))
-                        .replace("c_n", str(game.clan.name))
-                    )
+                    death_text = process_text(
+                        random.choice(deaths["death_text"]),
+                        {"m_c": (str(cat.name), random.choice(cat.pronouns))},
+                    ).replace("c_n", str(game.clan.name))
                     game.cur_events_list.insert(
                         0, EventInformation(death_text, "birth_death", cat.ID)
                     )
 
 
 def handle_second_disaster(resource=None):
-    disaster_text = resource
     if not resource:
         return
-    current_disaster = disaster_text.get(game.clan.second_disaster)
+    current_disaster = resource.get(game.clan.second_disaster)
     current_moon = game.clan.second_disaster_moon
     if (
         current_disaster
@@ -4375,34 +4299,16 @@ def handle_second_disaster(resource=None):
             "moon" + str(current_moon)
         ]
 
-        possible_events = [
-            event
-            for event in possible_events
-            if not (not game.clan.leader and "lead_name" in event)
-            and not (not game.clan.deputy and "dep_name" in event)
-            and not (not game.clan.medicine_cat and "med_name" in event)
-        ]
-
-        event_string = random.choice(possible_events)
-        event_string = ongoing_event_text_adjust(Cat, event_string)
+        event_string = disaster_text(Cat, possible_events)
         game.clan.second_disaster_moon += 1
         game.cur_events_list.insert(0, EventInformation(event_string, "alert"))
     elif current_disaster and current_moon == current_disaster["duration"]:
         possible_events = current_disaster["conclusion_events"]
 
-        possible_events = [
-            event
-            for event in possible_events
-            if not (not game.clan.leader and "lead_name" in event)
-            and not (not game.clan.deputy and "dep_name" in event)
-            and not (not game.clan.medicine_cat and "med_name" in event)
-        ]
-
-        event_string = random.choice(possible_events)
+        event_string = disaster_text(Cat, possible_events)
 
         game.clan.second_disaster_moon = 0
         game.clan.second_disaster = ""
-        event_string = ongoing_event_text_adjust(Cat, event_string)
         game.cur_events_list.insert(0, EventInformation(event_string, "alert"))
 
 

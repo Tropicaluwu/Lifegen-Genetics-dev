@@ -1,4 +1,4 @@
-from random import choice, choices, randint, random
+from random import choice, choices, randint, random, sample
 import json
 from scripts.cat.breed_functions import breed_functions
 from scripts.clan_package.settings import get_clan_setting
@@ -431,7 +431,7 @@ class Genotype:
         
         # RED GENE
 
-        if self.odds['X monosomy'] > 0 and randint(1, self.odds['X monosomy']) == 1:
+        if special != 'masc' and self.odds['X monosomy'] > 0 and randint(1, self.odds['X monosomy']) == 1:
             self.sexgene = [""]
         elif self.odds['XXX/XXY'] > 0 and randint(1, self.odds['XXX/XXY']) == 1:
             self.sexgene = ["", "", ""]
@@ -709,7 +709,7 @@ class Genotype:
         self.GeneSort()
         self.PolyEval()
 
-        if randint(1, self.odds['somatic_mutation']) > 0 and randint(1, self.odds['somatic_mutation']) == 1:
+        if self.odds['somatic_mutation'] > 0 and randint(1, self.odds['somatic_mutation']) == 1:
             self.GenerateSomatic()
 
         self.EyeColourFinder()
@@ -909,7 +909,7 @@ class Genotype:
 
         self.PolyEval()
 
-        if randint(1, self.odds['somatic_mutation']) == 1:
+        if self.odds['somatic_mutation'] > 0 and randint(1, self.odds['somatic_mutation']) == 1:
             self.GenerateSomatic()
 
         self.EyeColourFinder()
@@ -1074,45 +1074,31 @@ class Genotype:
             pap = par2.sexgene
         
 
-        while not self.sexgene[0] or (gender == "masc" and self.sex != "tom") or (gender == "fem" and self.sex != "molly"):
-            if self.odds['X monosomy'] > 0 and randint(1, self.odds['X monosomy']) == 1:
-                self.sexgene = [choice(mum)]
-                self.sex = "molly"
-            elif self.odds['XXX/XXY'] > 0 and randint(1, self.odds['XXX/XXY']) == 1 and (len(mum) > 1 or len(pap) > 1):
-                self.sexgene = ["", "", ""]
-                if random() < 0.5 and len(pap) > 1:
-                    self.sexgene[0] = choice(mum)
-                    if len(pap) < 3:
-                        self.sexgene[1] = pap[0]
-                        self.sexgene[2] = pap[1]
-                    else:
-                        a = randint(0, len(pap))
-                        b = randint(0, len(pap))
-                        while b == a:
-                            b = randint(0, len(pap))
-                        self.sexgene[1] = pap[a]
-                        self.sexgene[2] = pap[b]
+        # An old save can have a parent with just a Y. Never pass on a Y without an X.
+        mum = [x for x in mum if x != "Y"] or ["o"]
+        pap = list(pap)
+        if not any(x != "Y" for x in pap):
+            pap = ["o", "Y"]
+
+        if gender != "masc" and self.odds["X monosomy"] > 0 and randint(1, self.odds["X monosomy"]) == 1:
+            self.sexgene = [choice(mum)]
+        else:
+            # A requested molly can only inherit X chromosomes.
+            if gender == "fem":
+                pap = [x for x in pap if x != "Y"]
+            extra = self.odds["XXX/XXY"]
+            if extra > 0 and randint(1, extra) == 1 and max(len(mum), len(pap)) > 1:
+                if len(mum) == 1 or (len(pap) > 1 and random() < 0.5):
+                    self.sexgene = [choice(mum)] + sample(pap, 2)
                 else:
-                    if len(mum) < 3:
-                        self.sexgene[0] = mum[0]
-                        self.sexgene[1] = mum[1]
-                    else:
-                        a = randint(0, 2)
-                        b = randint(0, 2)
-                        while b == a:
-                            b = randint(0, 2)
-                        
-                        self.sexgene[0] = mum[a]
-                        self.sexgene[1] = mum[b]
-                    self.sexgene[2] = choice(pap)
+                    self.sexgene = sample(mum, 2) + [choice(pap)]
             else:
                 self.sexgene = [choice(mum), choice(pap)]
-            
-            if gender == "masc" and len(self.sexgene) > 1:
+            if gender == "masc" and "Y" not in self.sexgene:
                 self.sexgene[-1] = "Y"
 
-            self.sex = "tom" if "Y" in self.sexgene else "molly"
-        
+        self.sex = "tom" if "Y" in self.sexgene else "molly"
+
         if self.odds['brindled_bicolour'] > 0 and randint(1, self.odds['brindled_bicolour'])==1:
             self.brindledbi = True 
         
@@ -1154,9 +1140,9 @@ class Genotype:
         if self.odds["swirled"] <= 0:
             pass
         elif (par1.swirled and par2.swirled):
-            self.swirled = random() < self.odds["swirled"]+math.ceil((1-self.odds["swirled"])/2)
+            self.swirled = random() < self.odds["swirled"] + (1 - self.odds["swirled"]) / 2
         elif (par1.swirled or par2.swirled):
-            self.swirled = random() < self.odds["swirled"]+math.ceil((1-self.odds["swirled"])/4)
+            self.swirled = random() < self.odds["swirled"] + (1 - self.odds["swirled"]) / 4
         else:
             self.swirled = random() < self.odds["swirled"]
 
@@ -1983,9 +1969,10 @@ class Genotype:
             i = self.eumelanin.index("B")
             self.eumelanin[i] = choice(["b", "b", "bl"])
         elif which == 'sexgene':
-            i = 0
-            while self.sexgene[i] == 'Y':
-                randint(0, len(self.sexgene))
+            positions = [i for i, allele in enumerate(self.sexgene) if allele != "Y"]
+            if not positions:
+                return
+            i = choice(positions)
 
             if(self.sexgene[i] == 'o'):
                 self.sexgene[i] = 'O'

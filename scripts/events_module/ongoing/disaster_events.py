@@ -1,11 +1,10 @@
 import random
 
 from scripts.cat.cats import Cat
-from scripts.cat.enums import CatRank
+from scripts.events_module.text_adjust import disaster_text
 from scripts.events_module.event_information import EventInformation
 from scripts.events_module.generate_events import GenerateEvents
 from scripts.game_structure import game
-from scripts.clan_package.get_clan_cats import find_alive_cats_with_rank
 
 
 # ---------------------------------------------------------------------------- #
@@ -16,7 +15,6 @@ from scripts.clan_package.get_clan_cats import find_alive_cats_with_rank
 class DisasterEvents:
     """All events with a connection to disasters."""
 
-    @staticmethod
     def handle_disasters(self):
         """
         This function handles the disasters
@@ -46,7 +44,7 @@ class DisasterEvents:
             if game.clan.current_season not in event.season:
                 print("season")
                 continue
-            if (game.clan.camp_bg and "any") not in event.camp:
+            if "any" not in event.camp and game.clan.camp_bg not in event.camp:
                 print("camp")
                 continue
 
@@ -62,6 +60,9 @@ class DisasterEvents:
 
             final_events.append(event)
 
+        if not final_events:
+            return
+
         # choose and save disaster
         chosen_disaster = random.choice(final_events)
         print("chosen disaster", chosen_disaster.event)
@@ -69,7 +70,6 @@ class DisasterEvents:
 
         # display trigger event
         event = self.disaster_text(chosen_disaster.trigger_events)
-        event.replace("c_n", game.clan.name)
         game.cur_events_list.append(EventInformation(event, ["misc"]))
 
     def handle_current_primary_disaster(self):
@@ -103,9 +103,10 @@ class DisasterEvents:
             if game.clan.primary_disaster.secondary_disasters:
                 print("secondary disaster rolling")
                 picked_disasters = []
-                for (
-                    potential_disaster
-                ) in game.clan.primary_disaster.secondary_disasters:
+                candidates = game.clan.primary_disaster.secondary_disasters
+                if isinstance(candidates, dict):
+                    candidates = candidates.values()
+                for potential_disaster in candidates:
                     current_primary_duration = (
                         game.clan.primary_disaster.current_duration
                     )
@@ -130,16 +131,14 @@ class DisasterEvents:
                 if picked_disasters:
                     # choose disaster and display trigger event
                     secondary_disaster = random.choice(picked_disasters)
-                    print("chosen secondary", secondary_disaster)
-                    event = self.disaster_text(secondary_disaster["trigger_events"])
-                    game.cur_events_list.append(EventInformation(event, ["misc"]))
-
-                    # now grab all the disaster's info and save it
-                    secondary_disaster = GenerateEvents.possible_ongoing_events(
+                    follow_up = GenerateEvents.possible_ongoing_events(
                         "disasters", specific_event=secondary_disaster["disaster"]
                     )
-                    game.clan.secondary_disaster = secondary_disaster
-            return
+                    if follow_up:
+                        event = self.disaster_text(secondary_disaster["trigger_events"])
+                        game.cur_events_list.append(EventInformation(event, ["misc"]))
+                        game.clan.secondary_disaster = follow_up
+        return
 
     def handle_current_secondary_disaster(self):
         """
@@ -170,44 +169,4 @@ class DisasterEvents:
         return
 
     def disaster_text(self, text_list):
-        leader_exists = False
-        dep_exists = False
-        med_exists = False
-
-        leader = Cat.fetch_cat(game.clan.leader)
-        deputy = Cat.fetch_cat(game.clan.deputy)
-        med_cats = find_alive_cats_with_rank(
-            Cat, [CatRank.MEDICINE_CAT, CatRank.MEDICINE_APPRENTICE], sort=True
-        )
-
-        # checking if there are cats of the specified rank
-        if leader.status.alive_in_player_clan:
-            leader_exists = True
-        if deputy.status.alive_in_player_clan:
-            dep_exists = True
-        if med_cats:
-            med_exists = True
-
-        # removing events that mention ranks if those ranks are not currently filled in the clan
-        for event in text_list:
-            if (
-                event.find("med_name") == -1 or event.find("healer") == -1
-            ) and not med_exists:
-                text_list.remove(event)
-            if (
-                event.find("dep_name") == -1 or event.find("deputy") == -1
-            ) and not dep_exists:
-                text_list.remove(event)
-            if (
-                event.find("lead_name") == -1 or event.find("leader") == -1
-            ) and not leader_exists:
-                text_list.remove(event)
-
-        text = random.choice(text_list)
-
-        text = text.replace("lead_name", str(leader.name))
-        text = text.replace("dep_name", str(deputy.name))
-        text = text.replace("med_name", str(random.choice(med_cats).name))
-        text = text.replace("c_n", game.clan.name)
-
-        return text
+        return disaster_text(Cat, text_list)

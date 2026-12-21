@@ -41,7 +41,6 @@ class QueenScreen(Screens):
     def __init__(self, name=None):
         super().__init__(name)
         self.fav = {}
-        self.list_page = None
         self.next_page_button = None
         self.previous_page_button = None
         self.current_mentor_warning = None
@@ -80,6 +79,7 @@ class QueenScreen(Screens):
 
     def screen_switches(self):
         super().screen_switches()
+        self.current_page = 1
         self.the_cat = Cat.all_cats.get(switch_get_value(Switch.cat))
 
         list_frame = get_box(BoxStyles.ROUNDED_BOX, (330, 194))
@@ -391,10 +391,7 @@ class QueenScreen(Screens):
         """Updates the cat sprite buttons."""
         valid_mentors = self.chunks(self.get_valid_cats(), 15)
 
-        # If the number of pages becomes smaller than the number of our current page, set
-        #   the current page to the last page
-        if self.current_page > len(valid_mentors):
-            self.list_page = len(valid_mentors)
+        self.current_page = max(1, min(self.current_page, len(valid_mentors)))
 
         # Handle which next buttons are clickable.
         if len(valid_mentors) <= 1:

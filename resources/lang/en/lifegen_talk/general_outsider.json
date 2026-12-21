@@ -1,4 +1,64 @@
 {
+    "living_outsider_1": {
+        "frequency": 1,
+        "cats": {
+            "y_c": {},
+            "t_c": {}
+        },
+        "intro": [
+            "I was saving this patch of sunshine for you. Well, half of it."
+        ]
+    },
+    "living_outsider_2": {
+        "frequency": 1,
+        "cats": {
+            "y_c": {},
+            "t_c": {}
+        },
+        "intro": [
+            "Do you ever wonder where the birds go when the wind gets this strong?"
+        ]
+    },
+    "living_outsider_3": {
+        "frequency": 1,
+        "cats": {
+            "y_c": {},
+            "t_c": {}
+        },
+        "intro": [
+            "I know a spot where the moss grows so thick you can sink your paws right into it."
+        ]
+    },
+    "living_outsider_4": {
+        "frequency": 1,
+        "cats": {
+            "y_c": {},
+            "t_c": {}
+        },
+        "intro": [
+            "If you find a feather stuck to my tail, don't ask. The sparrow got away."
+        ]
+    },
+    "living_outsider_5": {
+        "frequency": 1,
+        "cats": {
+            "y_c": {},
+            "t_c": {}
+        },
+        "intro": [
+            "You can stay here a while if you like. I could use the company."
+        ]
+    },
+    "living_outsider_6": {
+        "frequency": 1,
+        "cats": {
+            "y_c": {},
+            "t_c": {}
+        },
+        "intro": [
+            "I thought I smelled a fox earlier. Keep your ears pricked, just in case."
+        ]
+    },
     "dead_outsider_J1": {
         "frequency": 2,
         "cats": {

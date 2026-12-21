@@ -516,20 +516,17 @@ def _handle_death(
     player_cat_names = []
     other_cat_names = []
 
-    dead_cats = []
-
+    # One cat may match several abbreviations. Keep its first death entry.
+    victims = {}
     for block in event.death:
         for abbr, cat in event_involved_cats.items():
             if abbr in block["cats"]:
-                if isinstance(event_involved_cats[abbr], list):
-                    dead_cats.extend(event_involved_cats[abbr])
-                else:
-                    dead_cats.append(event_involved_cats[abbr])
+                for victim in cat if isinstance(cat, list) else [cat]:
+                    if victim is not None:
+                        victims.setdefault(victim.ID, (victim, block))
 
-    # we default to a body being present
-    body = block.get("body", True)
-
-    for c in dead_cats:
+    for c, block in victims.values():
+        body = block.get("body", True)
         # LEADER
         if c.status.is_leader:
             if "all_lives" in death_tags:
@@ -575,23 +572,19 @@ def _handle_death(
                             chosen_poi=chosen_poi,
                         )
                     )
-            if extra_result := check_stolen_vitality(c, lives_lost):
+            if (extra_result := check_stolen_vitality(c, lives_lost)) and not block.get("no_results"):
                 results.append(extra_result)
 
-        # OUTSIDER
-        elif c.status.is_outsider:
-            other_cat_names.append(_profile_link(c))
-
-        # NORMAL PLAYER CAT
-        else:
-            player_cat_names.append(_profile_link(c))
+        elif not block.get("no_results"):
+            names = other_cat_names if c.status.is_outsider else player_cat_names
+            names.append(_profile_link(c))
 
         # KILL
         __handle_death_history(c, block["history"], other_clan)
         c.die(body)
 
     # LG: one line for all the dead cats (it was added after each one, so names repeated)
-    if not block.get("no_results") and other_cat_names:
+    if other_cat_names:
         results.append(
             i18n.t(
                 "screens.patrol.dead_outsider",
@@ -599,7 +592,7 @@ def _handle_death(
                 count=len(other_cat_names),
             )
         )
-    if not block.get("no_results") and player_cat_names:
+    if player_cat_names:
         results.append(
             i18n.t(
                 "cat.history.regular_death",

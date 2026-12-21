@@ -30,7 +30,7 @@ ORDER = {
     "pinkdilute": ["Dp", "dp"],
     "dilutemd": ["Dm", "dm"],
     "agouti": ["A", "Apb", "a"],
-    "mack": ["Mc", "mc"],
+    "mack": ["Mc", "mcs", "mc"],
     "ticked": ["Ta", "ta"],
     "silver": ["I", "i"],
     "ext": ["Eg", "E", "ea", "er", "ec"],

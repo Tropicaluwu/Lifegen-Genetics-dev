@@ -3,7 +3,6 @@
 
 import i18n
 import ujson
-from copy import deepcopy
 
 from scripts.cat_relations.enums import RelType
 from scripts.events_module.event_filters import (
@@ -11,7 +10,6 @@ from scripts.events_module.event_filters import (
     event_for_cat,
 )
 from scripts.events_module.ongoing.ongoing_event import OngoingEvent
-from scripts.game_structure import constants
 from scripts.game_structure import game
 from scripts.game_structure.localization import load_lang_resource
 from scripts.lifegen_utility import get_cluster
@@ -66,77 +64,20 @@ class GenerateEvents:
 
     @staticmethod
     def generate_ongoing_events(event_type, biome, specific_event=None):
-        file_path = f"{get_resource_directory()}/{event_type}/{biome}.json"
-
-        if file_path in GenerateEvents.loaded_events:
-            return GenerateEvents.loaded_events[file_path]
-        else:
-            events_dict = GenerateEvents.get_ongoing_event_dicts(file_path)
-
-            if not specific_event:
-                event_list = []
-                for event in events_dict:
-                    event = OngoingEvent(
-                        event=event["event"],
-                        camp=event["camp"],
-                        season=event["season"],
-                        tags=event["tags"],
-                        priority=event["priority"],
-                        duration=event["duration"],
-                        current_duration=0,
-                        rarity=event["rarity"],
-                        trigger_events=event["trigger_events"],
-                        progress_events=event["progress_events"],
-                        conclusion_events=event["conclusion_events"],
-                        secondary_disasters=event["secondary_disasters"],
-                        collateral_damage=event["collateral_damage"],
-                    )
-                    event_list.append(event)
-                return event_list
-            else:
-                event = None
-                for event in events_dict:
-                    if event["event"] != specific_event:
-                        continue
-                    event = OngoingEvent(
-                        event=event["event"],
-                        camp=event["camp"],
-                        season=event["season"],
-                        tags=event["tags"],
-                        priority=event["priority"],
-                        duration=event["duration"],
-                        current_duration=0,
-                        progress_events=event["progress_events"],
-                        conclusion_events=event["conclusion_events"],
-                        collateral_damage=event["collateral_damage"],
-                    )
-                    break
-                return event
+        path = f"{get_resource_directory()}{event_type}/{biome}.json"
+        entries = GenerateEvents.get_ongoing_event_dicts(path) or {}
+        records = entries.values() if isinstance(entries, dict) else entries
+        if specific_event:
+            return next((OngoingEvent(**entry) for entry in records if entry["event"] == specific_event), None)
+        return [OngoingEvent(**entry) for entry in records]
 
     @staticmethod
     def possible_ongoing_events(event_type=None, specific_event=None):
-        event_list = []
-
-        if game.clan.biome not in constants.BIOME_TYPES:
-            print(
-                f"WARNING: unrecognised biome {game.clan.biome} in generate_events. Have you added it to BIOME_TYPES in clan.py?"
-            )
-
-        else:
-            biome = game.clan.biome.lower()
-            if not specific_event:
-                event_list.extend(
-                    GenerateEvents.generate_ongoing_events(event_type, biome)
-                )
-                """event_list.extend(
-                    GenerateEvents.generate_ongoing_events(event_type, "general", specific_event)
-                )"""
-                return event_list
-            else:
-                event = GenerateEvents.generate_ongoing_events(
-                    event_type, biome, specific_event
-                )
-                return event
+        biome = game.clan.biome.lower()
+        events = GenerateEvents.generate_ongoing_events(event_type, biome, specific_event)
+        if specific_event and not events:
+            return GenerateEvents.generate_ongoing_events(event_type, "general", specific_event)
+        return events
 
     @staticmethod
     def possible_death_reactions(family_relation, rel_value, trait, body_status):

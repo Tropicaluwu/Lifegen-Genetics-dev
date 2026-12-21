@@ -49312,7 +49312,7 @@
         ]
     },
     {
-        "event_id": "gen_med_gatheringraspberrysoloapp",
+        "event_id": "gen_med_gatheringraspberrysoloapp_leaffall",
         "types": [
             "herb_gathering"
         ],

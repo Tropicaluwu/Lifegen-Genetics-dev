@@ -82,6 +82,9 @@ class NewCatFactory(BaseCatFactory, ABC):
                 cards=overrides.get("cards"),
                 boosted_genes=overrides.get("boosted_genes")
             )
+        # Event roles can require a specific sex even after the intersex roll.
+        if overrides.get("require_sex") and gender_dict["sex"] in ("fem", "masc"):
+            phenotype.sex = "molly" if gender_dict["sex"] == "fem" else "tom"
         gender_dict = cls._get_random_gender_and_genderalign(phenotype, age)
         if overrides.get("genderalign"):
             gender_dict["genderalign"] = overrides.get("genderalign")

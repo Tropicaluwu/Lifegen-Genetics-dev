@@ -969,7 +969,7 @@
                         "cats": [
                             "n_c0"
                         ],
-                        "history": ""
+                        "history": "m_c was killed by a patrol while being driven out of Clan territory."
                     }
                 ]
             }
@@ -2057,13 +2057,6 @@
                             "n_c0"
                         ],
                         "history": "m_c was killed by {PRONOUN/m_c/poss} mate's Clanmates."
-                    },
-                    {
-                        "cats": [
-                            "n_c0"
-                        ],
-                        "history": "This cat died while wandering.",
-                        "no_results": false
                     }
                 ],
                 "condition": [
@@ -2253,13 +2246,6 @@
                             "n_c0"
                         ],
                         "history": "m_c died in a fight with {PRONOUN/m_c/poss} mate's Clanmates."
-                    },
-                    {
-                        "cats": [
-                            "n_c0"
-                        ],
-                        "history": "This cat died while wandering.",
-                        "no_results": false
                     }
                 ],
                 "join": [
@@ -2828,7 +2814,7 @@
                         "cats": [
                             "r_c0"
                         ],
-                        "history": ""
+                        "history": "m_c was killed by a Clanmate on patrol."
                     }
                 ]
             },
@@ -2874,7 +2860,7 @@
                         "cats": [
                             "p_l"
                         ],
-                        "history": ""
+                        "history": "m_c was killed by a Clanmate on patrol."
                     }
                 ]
             },
@@ -5001,9 +4987,9 @@
                 "death": [
                     {
                         "cats": [
-                            "r_c0"
+                            "p_l"
                         ],
-                        "history": ""
+                        "history": "m_c lost a life when the leader of o_c_n attacked on the border."
                     }
                 ]
             }
@@ -5750,9 +5736,9 @@
                 "death": [
                     {
                         "cats": [
-                            "r_c0"
+                            "p_l"
                         ],
-                        "history": ""
+                        "history": "m_c lost a life when the leader of o_c_n attacked on the border."
                     }
                 ]
             }
@@ -6501,9 +6487,9 @@
                 "death": [
                     {
                         "cats": [
-                            "r_c0"
+                            "p_l"
                         ],
-                        "history": ""
+                        "history": "m_c lost a life when the leader of o_c_n attacked on the border."
                     }
                 ]
             }
@@ -7252,9 +7238,9 @@
                 "death": [
                     {
                         "cats": [
-                            "r_c0"
+                            "p_l"
                         ],
-                        "history": ""
+                        "history": "m_c lost a life when the leader of o_c_n attacked on the border."
                     }
                 ]
             }
@@ -8318,7 +8304,7 @@
                         "cats": [
                             "p_l"
                         ],
-                        "history": ""
+                        "history": "m_c was killed in a border ambush by a hostile Clan."
                     }
                 ]
             }
@@ -8554,7 +8540,7 @@
                         "cats": [
                             "patrol_cats"
                         ],
-                        "history": ""
+                        "history": "m_c was killed in a border ambush by a hostile Clan."
                     }
                 ]
             }

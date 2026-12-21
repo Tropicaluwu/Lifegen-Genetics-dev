@@ -1,3 +1,19 @@
+<strong>Lifegen Genetics v1.4.11</strong>
+
+Fixes:
+- Rare chromosome combinations crashed kit generation or left a coat mutation stuck in a loop
+- Turning off somatic mutations crashed cat creation
+- Cats made for patrols didn't always match the role the patrol asked for, and a stillborn kit in a patrol litter broke the litter
+- A parent with the swirled gene passed it to every kit, and the cat maker didn't count atypical mackerel as a mackerel pattern
+- Matching white paws could end up with mixed markings, and some face markings showed up without the matching chest patch
+- Patrol deaths gave every cat the last cat's history and could count the same cat twice, and several border patrols targeted the wrong cat
+- Missing mates and relationship records broke pregnancy checks, and the wait between litters didn't count moons outside the kit season
+- Ceremonies didn't happen without a leader, deputy or mentor, including when the player's cat was alone
+- Give a gift, choosing a deputy, naming kits and the queen screen crashed when a page of cats disappeared (a player report)
+- A young warrior or outsider following rogue tracks alone got a patrol with no possible success, which crashed the game (a player report)
+- Living loners, rogues and kittypets only gave the bug message when talking to cats in their own group (a player report)
+- The beach storm showed Lead_name instead of the leader's name, and the oil spill had missing names and pronouns (a player report)
+
 <strong>Lifegen Genetics v1.4.10</strong>
 
 New:

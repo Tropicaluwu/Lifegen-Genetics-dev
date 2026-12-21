@@ -727,14 +727,10 @@ class Pelt:
                         nropaws = choice([4, 4, 3, 2, 1, 0])
                         order = ['right front', 'left front', 'right back', 'left back']
                         shuffle(order)
-                        pawtype = choice(['same', 'mixed'])
-
-                        for i in range(nropaws):
-                            if pawtype == 'same':
-                                pawtype = choice([' toes', ' mitten', ' mitten', ' mitten', ' low sock'])
-                                white_pattern.append(order[i] + pawtype)
-                            else:
-                                white_pattern.append(order[i] + choice([' toes', ' mitten', ' mitten', ' low sock']))
+                        markings = [' toes', ' mitten', ' mitten', ' mitten', ' low sock']
+                        shared = choice(markings) if choice([True, False]) else None
+                        for paw in order[:nropaws]:
+                            white_pattern.append(paw + (shared or choice([' toes', ' mitten', ' mitten', ' low sock'])))
 
                         #face
                         if 'beard' in white_pattern or "NECKBEARD" in white_pattern:
@@ -769,14 +765,10 @@ class Pelt:
                         nropaws = choice([4, 4, 4, 4, 3, 3, 2, 2, 1])
                         order = ['right front', 'left front', 'right back', 'left back']
                         shuffle(order)
-                        pawtype = choice(['same', 'mixed'])
-
-                        for i in range(nropaws):
-                            if pawtype == 'same':
-                                pawtype = choice([' mitten', ' low sock', ' low sock', ' high sock'])
-                                white_pattern.append(order[i] + pawtype)
-                            else:
-                                white_pattern.append(order[i] + choice([' mitten', ' low sock', ' high sock']))
+                        markings = [' mitten', ' low sock', ' low sock', ' high sock']
+                        shared = choice(markings) if choice([True, False]) else None
+                        for paw in order[:nropaws]:
+                            white_pattern.append(paw + (shared or choice([' mitten', ' low sock', ' high sock'])))
 
                         if random() < 0.2:
                             nropaws = choice([4, 3, 3, 2, 2, 2, 2, 1, 1, 1, 1])
@@ -790,7 +782,7 @@ class Pelt:
                                 white_pattern.append(choice(['break/bracelet left', 'break/bracelet right']))
 
                         #face
-                        if 'beard' or 'underbelly1' in white_pattern:
+                        if 'beard' in white_pattern or 'underbelly1' in white_pattern:
                             if random() < 0.75:
                                 white_pattern.append(choice(['chin', 'chin', 'muzzle1', 'muzzle1', 'muzzle2', 'blaze', "MUSTACHE", "MUZZLE"]))
 
@@ -817,20 +809,15 @@ class Pelt:
                         nropaws = 4
                         order = ['right front', 'left front', 'right back', 'left back']
                         shuffle(order)
-                        pawtype = choice(['same', 'mixed'])
-
-                        for i in range(nropaws):
-                            if pawtype == 'same':
-                                pawtype = choice([' high sock', ' bicolour1', ' bicolour1', ' bicolour2'])
-                                white_pattern.append(order[i] + pawtype)
-                            else:
-                                white_pattern.append(order[i] + choice([' high sock', ' bicolour1', ' bicolour1', ' bicolour2']))
+                        markings = [' high sock', ' bicolour1', ' bicolour1', ' bicolour2']
+                        shared = choice(markings) if choice([True, False]) else None
+                        for paw in order[:nropaws]:
+                            white_pattern.append(paw + (shared or choice(markings)))
 
                         if random() < 0.2:
                             nropaws = choice([4, 3, 3, 2, 2, 2, 2, 1, 1, 1, 1])
                             order = ['right front', 'left front', 'right back', 'left back']
                             shuffle(order)
-                            pawtype = choice(['same', 'mixed'])
                             for i in range(nropaws):
                                 white_pattern.append("break/" + order[i] + choice([' toes', ' mitten', ' mitten']))
 
@@ -876,14 +863,10 @@ class Pelt:
                         nropaws = 4
                         order = ['right front', 'left front', 'right back', 'left back']
                         shuffle(order)
-                        pawtype = choice(['same', 'mixed'])
-
-                        for i in range(nropaws):
-                            if pawtype == 'same':
-                                pawtype = choice([' bicolour1', ' bicolour2', ' bicolour2'])
-                                white_pattern.append(order[i] + pawtype)
-                            else:
-                                white_pattern.append(order[i] + choice([' bicolour1', ' bicolour2', ' bicolour2']))
+                        markings = [' bicolour1', ' bicolour2', ' bicolour2']
+                        shared = choice(markings) if choice([True, False]) else None
+                        for paw in order[:nropaws]:
+                            white_pattern.append(paw + (shared or choice(markings)))
 
                         if random() < 0.15:
                             nropaws = choice([4, 3, 3, 2, 2, 2, 2, 1, 1, 1, 1])

@@ -263,6 +263,7 @@ def updated_create_new_cat(
             status_dict=status,
             moons=moons,
             gender=gender,
+            require_sex=True,
             parent1=blood_parents[0].ID if blood_parents else None,
             parent2=blood_parents[1].ID if len(blood_parents) > 1 else None,
             adoptive_parents=[p.ID for p in adoptive_parents]
@@ -279,6 +280,7 @@ def updated_create_new_cat(
                         status_dict=status,
                         moons=moons,
                         gender=gender,
+                        require_sex=True,
                         parent1=blood_parents[0].ID if blood_parents else None,
                         parent2=blood_parents[1].ID if len(
                             blood_parents) > 1 else None,
@@ -289,8 +291,9 @@ def updated_create_new_cat(
                     )
             else:
                 created_cat.moons = 0
-                created_cat.status = StatusDict({"group_ID": created_cat.status.group_ID,
-                                           "rank": CatRank.NEWBORN, "age": CatAge.NEWBORN})
+                created_cat.status = Status(
+                    group_ID=created_cat.status.group_ID, rank=CatRank.NEWBORN, age=CatAge.NEWBORN
+                )
                 created_cat.dead = True
                 created_cat.assign_thought(CatThought.ON_DEATH)
                 created_cat.history.add_death(str(created_cat.name) + " was stillborn.")
@@ -428,6 +431,7 @@ def _create_spirit_cat(option_dict) -> Cat:
             ),
             moons=moons,
             gender=gender,
+            require_sex=True,
         )
 
     created_cat = make()
